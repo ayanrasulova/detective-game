@@ -12,6 +12,8 @@ const SELECT_BUTTON = preload("uid://csp8vf64g71dv")
 @onready var exclamation: RichTextLabel = $Exclamation
 
 var selected : bool = false;
+@onready var rot_dir : int = -1 if randi_range(0, 1) < 0 else 1;
+@onready var rotation_amount : float = randf_range(0, 0.1);
 
 func _ready() -> void:
 	panel.hide();
@@ -34,6 +36,9 @@ func _ready() -> void:
 		panel.hide()
 		select_prompt.hide());
 
+func _process(delta):
+	offset_transform_scale = lerp(offset_transform_scale, Vector2(1.05, 1.05) if has_focus() else Vector2.ONE, delta * 10);
+	offset_transform_rotation = lerp(offset_transform_rotation, float(rotation_amount) * rot_dir if has_focus() else 0.0, delta * 10);
 
 func unselect() -> void:
 	panel.hide();

@@ -20,10 +20,10 @@ enum Page {
 
 var current_page : Page = Page.Suspects;
 
-@onready var lb_prompt: TextureRect = $LBPrompt
-@onready var lb_exclamation: RichTextLabel = $LBPrompt/Notification
-@onready var rb_prompt: TextureRect = $RBPrompt
-@onready var rb_exclamation: RichTextLabel = $RBPrompt/Notification
+@onready var lb_prompt: TextureRect = $TextureRect/LBPrompt
+@onready var lb_exclamation: RichTextLabel = $TextureRect/LBPrompt/Notification
+@onready var rb_prompt: TextureRect = $TextureRect/RBPrompt
+@onready var rb_exclamation: RichTextLabel = $TextureRect/RBPrompt/Notification
 
 
 @onready var misc: Control = $TextureRect/Misc
@@ -47,36 +47,48 @@ var currently_viewed_portrait : JournalPortrait;
 @onready var exit_button_prompt: TextureRect = $TextureRect/Suspects/Notes/ExitPrompt
 @onready var evidence_list: VBoxContainer = $TextureRect/Suspects/Notes/EvidenceList
 
+@onready var present_text : RichTextLabel = $PresentText
+@onready var present_text_animation_player : AnimationPlayer = $PresentText/AnimationPlayer
 
+@onready var animation_player = $TextureRect/AnimationPlayer
+
+
+func hide_animation() -> void:
+	animation_player.play_backwards("appear");
+	present_text_animation_player.play("RESET");
+
+func show_animation() -> void:
+	animation_player.play("appear");
+	#when the journal opens
+	#populate the items grid
+	for item in items_container.get_children():
+		items_container.remove_child(item);
+		item.queue_free();
+
+	for item : Item in GameManager.get_collected_items():
+		var spawn : JournalItem = JOURNAL_ITEM.instantiate();
+		spawn.associated_item = item;
+		spawn.info_reference = info;
+		items_container.add_child(spawn);
+		spawn.texture = item.texture;
+		if not item.new:
+			spawn.exclamation.hide();
+		if item.used_up: spawn.check.show();
+		else: spawn.check.hide();
+	
+	if GameManager.selecting_evidence:
+		present_text.text = "[wave]select evidence to present...";
+		present_text_animation_player.play("appear");
+	elif GameManager.selecting_item:
+		present_text.text = "[wave]select an item to present...";
+		present_text_animation_player.play("appear");
 
 func _ready() -> void:
 	viewing_suspect_notes = false;
 	hide();
-	visibility_changed.connect(_on_visibility_changed);
-
-func _on_visibility_changed() -> void:
-	if not visible:
-		reset_to_suspects_page();
-	if visible:
-		#when the journal opens
-		#populate the items grid
-		for item in items_container.get_children():
-			items_container.remove_child(item);
-			item.queue_free();
-
-		for item : Item in GameManager.get_collected_items():
-			var spawn : JournalItem = JOURNAL_ITEM.instantiate();
-			spawn.associated_item = item;
-			spawn.info_reference = info;
-			items_container.add_child(spawn);
-			spawn.texture = item.texture;
-			if not item.new:
-				spawn.exclamation.hide();
-			if item.used_up: spawn.check.show();
-			else: spawn.check.hide();
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible and not UI.dialogue_balloon_visible:
+	if not UI.dialogue_balloon_visible and not UI.journal_visible:
 		if event.is_action_pressed("ui_cancel"):
 			GameManager.browse_evidence();
 			return;
@@ -182,7 +194,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif event.is_action_pressed("ui_accept"):
 					#select this piece of focused evidence
 					var focused : JournalEvidenceItem = get_viewport().gui_get_focus_owner() as JournalEvidenceItem;
-					GameManager.selected_evidence = GameManager.collected_evidence.find_key(focused);
+					GameManager.selected_evidence = GameManager.all_evidence.find_key(focused.associated_evidence);
 					if GameManager.selected_evidence == null:
 						push_error("Something has gone wrong with evidence selection.");
 					GameManager.finish_selecting_evidence();

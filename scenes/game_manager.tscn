@@ -91,7 +91,9 @@ collected_items = Dictionary[int, bool]({
 collected_evidence = Dictionary[int, bool]({
 0: true,
 1: true,
-2: true
+2: true,
+3: true,
+4: true
 })
 all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 0: SubResource("Resource_ternb"),

@@ -150,7 +150,7 @@ func apply_dialogue_line() -> void:
 	if not dialogue_line.character.is_empty():
 		portrait_path += dialogue_line.character.to_lower();
 	else:
-		portrait_path += "detective";
+		portrait_path += "you";
 	var portrait_modifier : String = dialogue_line.get_tag_value("portrait");
 	if not portrait_modifier.is_empty():
 		portrait_path += "_%s" % portrait_modifier;

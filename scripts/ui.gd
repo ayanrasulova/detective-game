@@ -50,7 +50,9 @@ func show_room_indicator(room_name : String) -> void:
 
 
 func show_journal(page : Journal.Page) -> void:
-	journal.show();
+	if not journal.visible: journal.show();
+	print("show")
+	journal.show_animation();
 	journal_visible = true;
 	match page:
 		Journal.Page.Suspects: journal.reset_to_suspects_page();
@@ -59,6 +61,7 @@ func show_journal(page : Journal.Page) -> void:
 	pass;
 
 func hide_journal() -> void:
-	journal.hide();
+	print("hide")
+	journal.hide_animation();
 	journal_visible = false;
 	pass;

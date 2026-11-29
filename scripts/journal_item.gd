@@ -18,9 +18,12 @@ func _ready() -> void:
 	focus_entered.connect(_on_focus_entered);
 	focus_exited.connect(_on_focus_exited);
 
+func _process(delta):
+	offset_transform_scale = lerp(offset_transform_scale, Vector2(1.05, 1.05) if has_focus() else Vector2.ONE, delta * 10);
+
 func _on_focus_entered() -> void:
 	panel.modulate = SELECTED_PANEL_COLOR
-	if GameManager.selecting_evidence: button_prompt.show();
+	if GameManager.selecting_item: button_prompt.show();
 	if associated_item.new:
 		var tween = create_tween();
 		tween.tween_interval(0.2);

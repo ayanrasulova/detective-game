@@ -24,6 +24,7 @@ expand_margin_bottom = 5.0
 [node name="Evidence" type="RichTextLabel" unique_id=1836610528]
 z_index = 5
 clip_contents = false
+offset_transform_enabled = true
 focus_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = SubResource("FontVariation_7dvkv")

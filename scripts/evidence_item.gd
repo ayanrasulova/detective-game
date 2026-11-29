@@ -20,6 +20,10 @@ func _ready() -> void:
 	focus_entered.connect(_on_focus_changed);
 	focus_exited.connect(_on_focus_changed)
 
+
+func _process(delta):
+	offset_transform_scale = lerp(offset_transform_scale, Vector2(1.05, 1.05) if has_focus() else Vector2.ONE, delta * 10);
+
 func _on_focus_changed() -> void:
 	if has_focus():
 		if associated_evidence.new:
