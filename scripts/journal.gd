@@ -272,13 +272,11 @@ func reset_to_items_page() -> void:
 	current_page = Page.Items;
 	if items_container.get_child_count() > 0:
 		items_container.get_child(0).grab_focus();
-		print(get_viewport().gui_get_focus_owner());
 	else:
 		info.text = "you haven't collected any items yet.";
 	pass;
 
 func populate_suspect_notes_list(suspect : GameTypes.Suspects) -> void:
-	print("suspect %s" % suspect);
 	var filtered_evidence : Array[Evidence];
 	filtered_evidence = GameManager.get_collected_evidence().filter(func(e : Evidence): return e.associated_suspect == suspect );
 	
