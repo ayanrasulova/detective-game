@@ -21,6 +21,10 @@ signal journal_opened;
 signal journal_closed;
 signal new_evidence_viewed;
 var selecting_evidence : bool = false;
+var selecting_item : bool = false;
+
+var selected_item : GameTypes.Items;
+var selected_evidence : Evidence.Enum;
 
 func viewed_new_evidence() -> void:
 	new_evidence_viewed.emit();
@@ -35,6 +39,43 @@ func _ready() -> void:
 	for point in room_points:
 		var rp := point as RoomPoint;
 		room_locations[rp.location_index] = rp.global_position;
+
+func browse_evidence() -> void:
+	player.can_move = false;
+	selecting_evidence = false;
+	journal_opened.emit();
+	UI.show_journal();
+
+func finish_browsing_evidence() -> void:
+	player.can_move = true;
+	journal_closed.emit();
+	UI.hide_journal();
+
+func select_evidence() -> void:
+	player.can_move = false;
+	selecting_evidence = true;
+	journal_opened.emit();
+	UI.show_journal();
+	pass;
+
+func finish_selecting_evidence() -> void:
+	selecting_evidence = false;
+	journal_closed.emit();
+	UI.hide_journal();
+	pass;
+
+func select_item() -> void:
+	player.can_move = false;
+	selecting_item = true;
+	journal_opened.emit();
+	UI.show_journal();
+	pass;
+
+func finish_selecting_item() -> void:
+	selecting_item = false;
+	journal_closed.emit();
+	UI.hide_journal();
+	pass;
 
 func collect_item(id : GameTypes.Items) -> void:
 	if collected_items.has(id):
@@ -106,7 +147,6 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 		point == RoomPoint.RoomPoints.OutsideDoor):
 		muffle_city_ambiance(false);
 	
-	
 	last_room_point = point;
 
 func muffle_city_ambiance(muffled : bool) -> void:
@@ -122,18 +162,3 @@ func muffle_city_ambiance(muffled : bool) -> void:
 	if not muffled:
 		tween.tween_callback(AudioServer.set_bus_effect_enabled.bind(city_ambiance_bus, 0, false))
 
-func browse_evidence() -> void:
-	player.can_move = false;
-	selecting_evidence = false;
-	journal_opened.emit();
-	UI.show_journal();
-
-func finish_browsing_evidence() -> void:
-	player.can_move = true;
-	journal_closed.emit();
-	UI.hide_journal();
-
-	
-func select_evidence() -> void:
-	selecting_evidence = true;
-	pass;

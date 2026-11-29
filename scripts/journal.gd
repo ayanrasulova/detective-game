@@ -86,6 +86,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	match current_page:
 		Page.Suspects:
+			#selection logic comes first
+			if GameManager.selecting_evidence:
+				if event.is_action_pressed("ui_accept"):
+					#selecting a suspect and going into the evidence browsing
+					viewing_suspect_notes = true;
+					var selected_portrait : JournalPortrait = get_viewport().gui_get_focus_owner() as JournalPortrait;
+					if not selected_portrait:
+						push_error("something went wrong");
+						return;
+					var selected_suspect : GameTypes.Suspects = selected_portrait.suspect;
+					populate_suspect_notes_list(selected_suspect);
+					currently_viewed_portrait = selected_portrait;
+					return;
+				elif event.is_action_pressed("ui_page_down"):
+					#moving to items page (when selecting evidence we skip the items page)
+					suspects.hide();
+					misc.show();
+					reset_to_misc_page();
+			
 			if event.is_action_pressed("ui_cancel"):
 				#closing journal
 				GameManager.finish_browsing_evidence();
@@ -107,6 +126,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				reset_to_items_page();
 			pass;
 		Page.SuspectNotes:
+			if GameManager.selecting_evidence:
+				if event.is_action_pressed("ui_accept"):
+					#select this piece of focused evidence
+					var focused : JournalEvidenceItem = get_viewport().gui_get_focus_owner() as JournalEvidenceItem;
+					GameManager.selected_evidence = GameManager.collected_evidence.find_key(focused);
+					if GameManager.selected_evidence == null:
+						push_error("Something has gone wrong with evidence selection.");
+					GameManager.finish_selecting_evidence();
+					return;
+			
 			if event.is_action_pressed("ui_cancel"):
 				#leaving suspect evidence selection
 				exit_button_prompt.hide();
@@ -126,6 +155,15 @@ func _unhandled_input(event: InputEvent) -> void:
 				reset_to_items_page();
 			pass;
 		Page.Items:
+			if GameManager.selecting_item:
+				if event.is_action_pressed("ui_accept"):
+					#select the item we're focused on
+					var focused : JournalItem = get_viewport().gui_get_focus_owner() as JournalItem;
+					GameManager.selected_item = GameManager.collected_items.find_key(focused);
+					if GameManager.selected_item == null:
+						push_error("Something went wrong with item selection.");
+
+			
 			if event.is_action_pressed("ui_page_up"):
 				#move to suspects page
 				items.hide();
