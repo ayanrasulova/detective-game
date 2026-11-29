@@ -99,6 +99,19 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_i6nbm")
 base_font = ExtResource("2_try7v")
 spacing_glyph = -3
 
+[sub_resource type="FontVariation" id="FontVariation_lnfrs"]
+base_font = ExtResource("5_cp45b")
+variation_embolden = 0.69
+
+[sub_resource type="FontVariation" id="FontVariation_lljus"]
+base_font = ExtResource("5_cp45b")
+variation_embolden = 0.69
+variation_transform = Transform2D(1, 0.39, 0, 1, 0, 0)
+
+[sub_resource type="FontVariation" id="FontVariation_fvdhv"]
+base_font = ExtResource("5_cp45b")
+variation_transform = Transform2D(1, 0.39, 0, 1, 0, 0)
+
 [sub_resource type="Animation" id="Animation_i6nbm"]
 resource_name = "progress"
 loop_mode = 1
@@ -131,14 +144,16 @@ bg_color = Color(0.44705883, 0.34117648, 0.20784314, 1)
 corner_radius_top_left = 20
 corner_radius_bottom_left = 20
 expand_margin_left = 15.0
-expand_margin_bottom = 9.0
+expand_margin_top = 6.0
+expand_margin_bottom = 6.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnfrs"]
 bg_color = Color(0.5764706, 0.49411765, 0.28235295, 1)
 corner_radius_top_left = 20
 corner_radius_bottom_left = 20
 expand_margin_left = 15.0
-expand_margin_bottom = 9.0
+expand_margin_top = 6.0
+expand_margin_bottom = 6.0
 
 [sub_resource type="Animation" id="Animation_b0074"]
 length = 0.001
@@ -214,6 +229,18 @@ tracks/5/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("%Portrait:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(531, -68)]
+}
 
 [sub_resource type="Animation" id="Animation_lnfrs"]
 resource_name = "appear"
@@ -279,6 +306,30 @@ tracks/4/keys = {
 "update": 1,
 "values": [Vector2(-279, 1149), Vector2(-157.08333, 741.08325), Vector2(-146, 703.99994)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("FrontFolder:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("%Portrait:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.25, 0.33333334, 0.4166667, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(531, -68), Vector2(540.52716, -90.792984), Vector2(524.0582, -54.546944), Vector2(531, -68)]
+}
 
 [sub_resource type="Animation" id="Animation_lljus"]
 resource_name = "disappear"
@@ -341,7 +392,7 @@ tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.083333336),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
+"update": 1,
 "values": [Vector2(533, 740.00006), Vector2(440.98206, 1181.7075)]
 }
 tracks/5/type = "value"
@@ -451,7 +502,7 @@ layout_mode = 0
 offset_left = 533.0
 offset_top = 740.00006
 offset_right = 1973.0
-offset_bottom = 1196.0005
+offset_bottom = 1196.0015
 rotation = -0.038695343
 texture = ExtResource("2_b0074")
 stretch_mode = 2
@@ -512,8 +563,16 @@ theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("5_cp45b")
+theme_override_fonts/bold_font = SubResource("FontVariation_lnfrs")
+theme_override_fonts/bold_italics_font = SubResource("FontVariation_lljus")
+theme_override_fonts/italics_font = SubResource("FontVariation_fvdhv")
 theme_override_font_sizes/normal_font_size = 36
-text = "Dialogue..."
+theme_override_font_sizes/bold_font_size = 36
+theme_override_font_sizes/bold_italics_font_size = 36
+theme_override_font_sizes/italics_font_size = 36
+theme_override_font_sizes/mono_font_size = 36
+text = "dialogue... [b]bold...[/b]
+[i]italics[/i] [b][i]bold italics[/i][/b]"
 
 [node name="Control" type="Control" parent="Balloon/FrontFolder" unique_id=351729490]
 modulate = Color(0.1882353, 0.10980392, 0.023529412, 1)
@@ -572,6 +631,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0.29411766, 0.21960784, 0.11764706, 1)
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxFlat_b0074")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_lnfrs")
 theme_override_styles/hover = SubResource("StyleBoxFlat_lnfrs")
