@@ -3,6 +3,17 @@
 [ext_resource type="Script" uid="uid://u7bxpik3dv5b" path="res://scripts/ui.gd" id="1_nt7q6"]
 [ext_resource type="Texture2D" uid="uid://bw4vddw5d20xp" path="res://sprites/ui/folder_back_slim.png" id="2_x4jx1"]
 [ext_resource type="FontFile" uid="uid://dc8m0w3ym3jea" path="res://fonts/Mom«t___.ttf" id="3_yev5y"]
+[ext_resource type="Texture2D" uid="uid://ddxv2f7ylqboy" path="res://sprites/ui/journal.png" id="4_gdt2y"]
+[ext_resource type="Script" uid="uid://cwnlk33pg34oy" path="res://scripts/journal.gd" id="4_vsj0x"]
+[ext_resource type="Texture2D" uid="uid://wlnrbae31ahs" path="res://sprites/ui/lb.png" id="5_8dubc"]
+[ext_resource type="Texture2D" uid="uid://d1mriynljiw80" path="res://sprites/ui/rb.png" id="6_p7vwb"]
+[ext_resource type="Texture2D" uid="uid://xvjm0qe3gjjb" path="res://sprites/ui/back_button.png" id="6_vdcm2"]
+[ext_resource type="Texture2D" uid="uid://b82c2k6j5aeks" path="res://sprites/ui/journal_button.png" id="8_ktti3"]
+[ext_resource type="Texture2D" uid="uid://daj1fhr563gma" path="res://sprites/portraits/femme.png" id="8_vsj0x"]
+[ext_resource type="PackedScene" uid="uid://dtrma626esrdy" path="res://scenes/journal_portrait.tscn" id="9_6rmj2"]
+[ext_resource type="Script" uid="uid://cm2lwnmu3tirf" path="res://scripts/scale_on_button_press.gd" id="10_qsv74"]
+[ext_resource type="Script" uid="uid://bmwh81hou1ia4" path="res://scripts/journal_indicator.gd" id="10_vdcm2"]
+[ext_resource type="Script" uid="uid://clefoe3uat7mk" path="res://scripts/collected_evidence_indicator.gd" id="12_6rmj2"]
 
 [sub_resource type="Animation" id="Animation_nt7q6"]
 length = 0.001
@@ -140,6 +151,159 @@ _data = {
 &"show": SubResource("Animation_wm3ai")
 }
 
+[sub_resource type="Animation" id="Animation_vsj0x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(164, 1107)]
+}
+
+[sub_resource type="Animation" id="Animation_qsv74"]
+resource_name = "appear"
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(164, 1107), Vector2(164, 1060), Vector2(164, 930), Vector2(164, 965), Vector2(164, 948), Vector2(164, 953)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h1mc3"]
+_data = {
+&"RESET": SubResource("Animation_vsj0x"),
+&"appear": SubResource("Animation_qsv74")
+}
+
+[sub_resource type="FontVariation" id="FontVariation_glms7"]
+base_font = ExtResource("3_yev5y")
+spacing_glyph = -2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
+bg_color = Color(0, 0, 0, 0.21960784)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 20
+expand_margin_left = 20.0
+expand_margin_top = 5.0
+expand_margin_right = 20.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="Animation" id="Animation_cof4p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(230, 143)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_h1mc3"]
+resource_name = "appear"
+length = 0.2500083407841623
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(230, 1474), Vector2(230, 1009), Vector2(230, 88), Vector2(230, 143)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(1, 1), Vector2(0.5, 2), Vector2(1.1, 0.9), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cof4p"]
+_data = {
+&"RESET": SubResource("Animation_cof4p"),
+&"appear": SubResource("Animation_h1mc3")
+}
+
+[sub_resource type="Animation" id="Animation_vdcm2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(391.00012, -42)]
+}
+
+[sub_resource type="Animation" id="Animation_6rmj2"]
+resource_name = "reveal"
+length = 3.000008422740549
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("sprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.33333334, 2.75, 2.9166667, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2(437.00012, -37.999996), Vector2(440.00012, 84), Vector2(440.00012, 58), Vector2(440.00012, 64), Vector2(440.00012, 71), Vector2(440.00012, -4), Vector2(440.00012, -59)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vsj0x"]
+_data = {
+&"RESET": SubResource("Animation_vdcm2"),
+&"reveal": SubResource("Animation_6rmj2")
+}
+
 [node name="UI" type="CanvasLayer" unique_id=838489983]
 layer = 50
 script = ExtResource("1_nt7q6")
@@ -183,3 +347,491 @@ visible_ratio = 0.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="RoomIndicator" unique_id=211571800]
 libraries/ = SubResource("AnimationLibrary_8dubc")
+
+[node name="Journal" type="Control" parent="." unique_id=719503847]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_vsj0x")
+
+[node name="PresentText" type="RichTextLabel" parent="Journal" unique_id=1601798890]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 1107.0
+offset_right = 1304.2837
+offset_bottom = 1180.3606
+rotation = 6.2831855
+theme_override_colors/default_color = Color(1, 0.7647059, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "[wave]select evidence to present..."
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Journal/PresentText" unique_id=560898703]
+libraries/ = SubResource("AnimationLibrary_h1mc3")
+
+[node name="TextureRect" type="TextureRect" parent="Journal" unique_id=554796242]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 143.0
+offset_right = 1230.0
+offset_bottom = 943.0
+pivot_offset = Vector2(506, 375)
+texture = ExtResource("4_gdt2y")
+
+[node name="Suspects" type="Control" parent="Journal/TextureRect" unique_id=822666440]
+anchors_preset = 0
+offset_left = -230.0
+offset_top = -143.0
+offset_right = -190.0
+offset_bottom = -103.0
+
+[node name="Notes" type="Control" parent="Journal/TextureRect/Suspects" unique_id=1070729716]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SuspectNameText" type="RichTextLabel" parent="Journal/TextureRect/Suspects/Notes" unique_id=1674528091]
+layout_mode = 0
+offset_left = 733.0
+offset_top = 261.0
+offset_right = 1149.0
+offset_bottom = 362.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/normal_font = SubResource("FontVariation_glms7")
+theme_override_font_sizes/normal_font_size = 24
+text = "Grandma Lollipop"
+horizontal_alignment = 1
+
+[node name="SelectText" type="RichTextLabel" parent="Journal/TextureRect/Suspects/Notes" unique_id=1451931520]
+layout_mode = 0
+offset_left = 769.0
+offset_top = 536.0
+offset_right = 1126.0
+offset_bottom = 565.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 24
+text = "select a suspect..."
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoEvidenceText" type="RichTextLabel" parent="Journal/TextureRect/Suspects/Notes" unique_id=1682284187]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 737.0
+offset_top = 564.0
+offset_right = 1170.0
+offset_bottom = 593.0
+theme_override_colors/default_color = Color(0.44, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 18
+text = "no evidence collected on this suspect"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EvidenceList" type="VBoxContainer" parent="Journal/TextureRect/Suspects/Notes" unique_id=893982709]
+layout_mode = 0
+offset_left = 766.0
+offset_top = 300.0
+offset_right = 1123.0
+offset_bottom = 822.0
+theme_override_constants/separation = 15
+
+[node name="ExitPrompt" type="TextureRect" parent="Journal/TextureRect/Suspects/Notes" unique_id=548716590]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 696.0
+offset_top = 828.0
+offset_right = 757.0
+offset_bottom = 889.0
+grow_horizontal = 0
+texture = ExtResource("6_vdcm2")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Portraits" type="Control" parent="Journal/TextureRect/Suspects" unique_id=2035649112]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Goon" parent="Journal/TextureRect/Suspects/Portraits" unique_id=240190528 instance=ExtResource("9_6rmj2")]
+layout_mode = 0
+offset_left = 320.0
+offset_top = 281.99997
+offset_right = 503.0
+offset_bottom = 527.04736
+rotation = -0.037548263
+focus_neighbor_right = NodePath("../Businessman")
+focus_neighbor_bottom = NodePath("../Fatale")
+focus_next = NodePath("../Businessman")
+focus_mode = 2
+suspect = 3
+
+[node name="Businessman" parent="Journal/TextureRect/Suspects/Portraits" unique_id=268197582 instance=ExtResource("9_6rmj2")]
+layout_mode = 0
+offset_left = 505.0
+offset_top = 262.0
+offset_right = 673.53015
+offset_bottom = 487.67136
+rotation = 0.04401565
+focus_neighbor_left = NodePath("../Goon")
+focus_neighbor_bottom = NodePath("../Super")
+focus_next = NodePath("../Fatale")
+focus_previous = NodePath("../Goon")
+focus_mode = 2
+suspect = 2
+
+[node name="Super" parent="Journal/TextureRect/Suspects/Portraits" unique_id=381919879 instance=ExtResource("9_6rmj2")]
+layout_mode = 0
+offset_left = 476.0
+offset_top = 454.0
+offset_right = 671.8601
+offset_bottom = 716.2677
+rotation = -0.060418397
+focus_neighbor_left = NodePath("../Fatale")
+focus_neighbor_top = NodePath("../Businessman")
+focus_neighbor_bottom = NodePath("../Squatter")
+focus_next = NodePath("../Grandma")
+focus_previous = NodePath("../Fatale")
+focus_mode = 2
+suspect = 5
+
+[node name="Fatale" parent="Journal/TextureRect/Suspects/Portraits" unique_id=562886587 instance=ExtResource("9_6rmj2")]
+layout_mode = 0
+offset_left = 339.99997
+offset_top = 453.99997
+offset_right = 519.1929
+offset_bottom = 693.9494
+rotation = 0.12186144
+focus_neighbor_top = NodePath("../Goon")
+focus_neighbor_right = NodePath("../Super")
+focus_neighbor_bottom = NodePath("../Grandma")
+focus_next = NodePath("../Super")
+focus_previous = NodePath("../Businessman")
+focus_mode = 2
+texture = ExtResource("8_vsj0x")
+suspect = 1
+
+[node name="Grandma" parent="Journal/TextureRect/Suspects/Portraits" unique_id=86412289 instance=ExtResource("9_6rmj2")]
+layout_mode = 0
+offset_left = 334.99997
+offset_top = 666.0
+offset_right = 491.23868
+offset_bottom = 875.21234
+rotation = -0.054398447
+focus_neighbor_top = NodePath("../Fatale")
+focus_neighbor_right = NodePath("../Squatter")
+focus_next = NodePath("../Squatter")
+focus_previous = NodePath("../Super")
+focus_mode = 2
+suspect = 0
+metadata/_edit_pinned_properties_ = [&"suspect"]
+
+[node name="Squatter" parent="Journal/TextureRect/Suspects/Portraits" unique_id=2082612432 instance=ExtResource("9_6rmj2")]
+layout_mode = 0
+offset_left = 524.0
+offset_top = 645.99994
+offset_right = 680.2388
+offset_bottom = 855.2123
+rotation = 0.18075463
+focus_neighbor_left = NodePath("../Grandma")
+focus_neighbor_top = NodePath("../Super")
+focus_previous = NodePath("../Grandma")
+focus_mode = 2
+suspect = 4
+
+[node name="SuspectsText" type="RichTextLabel" parent="Journal/TextureRect/Suspects" unique_id=1202597279]
+layout_mode = 0
+offset_left = 411.0
+offset_top = 215.0
+offset_right = 827.0
+offset_bottom = 316.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 36
+text = "suspects"
+
+[node name="NotesText" type="RichTextLabel" parent="Journal/TextureRect/Suspects" unique_id=183233727]
+layout_mode = 0
+offset_left = 733.0
+offset_top = 218.0
+offset_right = 1149.0
+offset_bottom = 319.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 36
+text = "notes"
+horizontal_alignment = 1
+
+[node name="Items" type="Control" parent="Journal/TextureRect" unique_id=256924491]
+anchors_preset = 0
+offset_left = -230.0
+offset_top = -143.0
+offset_right = -190.0
+offset_bottom = -103.0
+
+[node name="Items" type="RichTextLabel" parent="Journal/TextureRect/Items" unique_id=1161216322]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 209.0
+offset_right = 820.0
+offset_bottom = 310.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 36
+text = "items"
+
+[node name="Notes" type="RichTextLabel" parent="Journal/TextureRect/Items" unique_id=797992205]
+layout_mode = 0
+offset_left = 845.0
+offset_top = 209.0
+offset_right = 1261.0
+offset_bottom = 310.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 36
+text = "item info"
+
+[node name="Info" type="RichTextLabel" parent="Journal/TextureRect/Items" unique_id=433992233]
+z_index = 2
+clip_contents = false
+layout_mode = 0
+offset_left = 772.0
+offset_top = 285.0
+offset_right = 1133.0
+offset_bottom = 869.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.26666668)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 24
+text = "an envelope torn in half, found on the body of the victim. inside is a letter. some of the words are still intact:
+
+\"tonight ___ finish this. meet me _____.
+
+-F____\" "
+fit_content = true
+scroll_active = false
+
+[node name="Panel" type="Panel" parent="Journal/TextureRect/Items/Info" unique_id=845141585]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7dvkv")
+
+[node name="TextureRect" type="TextureRect" parent="Journal/TextureRect/Items" unique_id=1811913670]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ItemsContainer" type="GridContainer" parent="Journal/TextureRect/Items" unique_id=131706721]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 277.0
+offset_right = 708.0
+offset_bottom = 850.0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="Misc" type="Control" parent="Journal/TextureRect" unique_id=405130454]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Notes" type="RichTextLabel" parent="Journal/TextureRect/Misc" unique_id=54727486]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 50.0
+offset_right = 484.0
+offset_bottom = 151.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 36
+text = "misc. notes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Journal/TextureRect/Misc" unique_id=610828912]
+custom_maximum_size = Vector2(-1, 588)
+layout_mode = 0
+offset_left = 94.0
+offset_top = 135.0
+offset_right = 460.0
+offset_bottom = 723.0
+theme_override_constants/separation = 15
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Journal/TextureRect/Misc" unique_id=2010224649]
+layout_mode = 0
+offset_left = 537.0
+offset_top = 100.0
+offset_right = 903.0
+offset_bottom = 725.0
+theme_override_constants/separation = 15
+
+[node name="LBPrompt" type="TextureRect" parent="Journal/TextureRect" unique_id=1537980143]
+layout_mode = 0
+offset_left = -64.0
+offset_top = -62.0
+offset_right = 130.0
+offset_bottom = 130.0
+offset_transform_enabled = true
+texture = ExtResource("5_8dubc")
+script = ExtResource("10_qsv74")
+action = "ui_page_up"
+
+[node name="Notification" type="RichTextLabel" parent="Journal/TextureRect/LBPrompt" unique_id=396923790]
+z_index = 10
+layout_mode = 0
+offset_left = 24.0
+offset_top = 32.0
+offset_right = 161.0
+offset_bottom = 139.00005
+theme_override_colors/default_color = Color(1, 0.7666667, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 98
+bbcode_enabled = true
+text = "[wave]! "
+scroll_active = false
+
+[node name="RBPrompt" type="TextureRect" parent="Journal/TextureRect" unique_id=1693663738]
+layout_mode = 0
+offset_left = 867.0
+offset_top = -62.0
+offset_right = 1061.0
+offset_bottom = 130.0
+offset_transform_enabled = true
+texture = ExtResource("6_p7vwb")
+script = ExtResource("10_qsv74")
+action = "ui_page_down"
+
+[node name="Notification" type="RichTextLabel" parent="Journal/TextureRect/RBPrompt" unique_id=925546568]
+z_index = 10
+layout_mode = 0
+offset_left = 25.0
+offset_top = 39.0
+offset_right = 162.0
+offset_bottom = 146.00006
+theme_override_colors/default_color = Color(1, 0.7666667, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 98
+bbcode_enabled = true
+text = "[wave]! "
+scroll_active = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Journal/TextureRect" unique_id=1686021873]
+libraries/ = SubResource("AnimationLibrary_cof4p")
+
+[node name="JournalIndicator" type="Control" parent="." unique_id=1155120474]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_vdcm2")
+
+[node name="ButtonPrompt" type="TextureRect" parent="JournalIndicator" unique_id=1542297558]
+z_index = 5
+layout_mode = 0
+offset_left = 1277.0
+offset_top = 20.0
+offset_right = 1427.0
+offset_bottom = 170.0
+texture = ExtResource("8_ktti3")
+
+[node name="Folder" type="TextureRect" parent="JournalIndicator" unique_id=1652627807]
+self_modulate = Color(0.5882353, 0.5058824, 0.2901961, 1)
+z_index = 2
+layout_mode = 0
+offset_left = 1545.0001
+offset_top = 284.0
+offset_right = 2008.0005
+offset_bottom = 740.0007
+rotation = 3.7767866
+texture = ExtResource("2_x4jx1")
+
+[node name="Notification" type="RichTextLabel" parent="JournalIndicator" unique_id=947029734]
+z_index = 10
+layout_mode = 0
+offset_left = 1254.0
+offset_top = 44.0
+offset_right = 1391.0
+offset_bottom = 151.00005
+theme_override_colors/default_color = Color(1, 0.7666667, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 98
+bbcode_enabled = true
+text = "[wave]! "
+scroll_active = false
+
+[node name="CollectedEvidenceIndicator" type="Control" parent="." unique_id=67880387]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_6rmj2")
+
+[node name="sprite" type="TextureRect" parent="CollectedEvidenceIndicator" unique_id=831626535]
+self_modulate = Color(0.5882353, 0.5058824, 0.2901961, 1)
+z_index = 2
+layout_mode = 0
+offset_left = 391.00012
+offset_top = -42.0
+offset_right = 1006.18445
+offset_bottom = 563.8843
+rotation = 3.1499684
+pivot_offset = Vector2(291.943, 15.210363)
+texture = ExtResource("2_x4jx1")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CollectedEvidenceIndicator/sprite" unique_id=405299645]
+layout_mode = 0
+offset_left = 556.6589
+offset_top = 76.340324
+offset_right = 1085.5344
+offset_bottom = 149.70094
+rotation = 3.1415927
+theme_override_colors/default_color = Color(1, 0.7647059, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_yev5y")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave]found evidence!"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CollectedEvidenceIndicator" unique_id=574018776]
+libraries/ = SubResource("AnimationLibrary_vsj0x")
