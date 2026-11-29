@@ -107,7 +107,7 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(_event: InputEvent) -> void:
 	# Only the balloon is allowed to handle input while it's showing
-	if will_block_other_input:
+	if will_block_other_input and not UI.journal_visible:
 		get_viewport().set_input_as_handled()
 
 
@@ -165,6 +165,9 @@ func apply_dialogue_line() -> void:
 	responses_menu.responses = dialogue_line.responses
 
 	# Show our balloon
+	if not balloon.visible:
+		balloon_animation_player.play("RESET")
+		balloon_animation_player.play("appear");
 	balloon.show()
 	will_hide_balloon = false
 
@@ -205,6 +208,8 @@ func next(next_id: String) -> void:
 func _on_mutation_cooldown_timeout() -> void:
 	if will_hide_balloon:
 		will_hide_balloon = false
+		balloon_animation_player.play("disappear");
+		await balloon_animation_player.animation_finished;
 		balloon.hide()
 
 
@@ -213,6 +218,10 @@ func _on_mutated(mutation: Dictionary) -> void:
 		is_waiting_for_input = false
 		will_hide_balloon = true
 		mutation_cooldown.start(0.1)
+		# nothing in the balloon should be able to hold or grab focus
+		# while a mutation (like opening the journal) is running
+		responses_menu.hide()
+		balloon.focus_mode = Control.FOCUS_NONE
 
 
 func _on_balloon_gui_input(event: InputEvent) -> void:

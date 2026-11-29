@@ -265,6 +265,7 @@ offset_bottom = 943.0
 texture = ExtResource("4_gdt2y")
 
 [node name="Suspects" type="Control" parent="Journal/TextureRect" unique_id=822666440]
+visible = false
 anchors_preset = 0
 offset_left = -230.0
 offset_top = -143.0
@@ -459,7 +460,6 @@ text = "notes"
 horizontal_alignment = 1
 
 [node name="Items" type="Control" parent="Journal/TextureRect" unique_id=256924491]
-visible = false
 anchors_preset = 0
 offset_left = -230.0
 offset_top = -143.0

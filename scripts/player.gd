@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not can_move: return;
+	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: return;
 	if event.is_action_pressed("ui_accept"):
 		var target = _get_nearest_interactable();
 		if target:
@@ -48,7 +48,7 @@ func _get_nearest_interactable() -> Interactable:
 
 
 func _physics_process(delta: float) -> void:
-	if not can_move: return;
+	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: return;
 	
 	#falling
 	if not is_on_floor(): 

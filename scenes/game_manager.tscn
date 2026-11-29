@@ -10,22 +10,27 @@
 
 [sub_resource type="Resource" id="Resource_iec6v"]
 script = ExtResource("2_oo155")
-description = "this is a button found in room wehateverj alsdkfj ;alsdkfj; lasjdf;l aksjdf;l kjas;lkdfj ;laskdjf;laskjdf;laksjdf"
-texture = ExtResource("3_eaq8r")
+description = "this is the enum for when the player has NO ITEMS! if this text shows up in actual gameplay something has gone wrong!"
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_glms7"]
 script = ExtResource("2_oo155")
-description = "this is a bullet shell found in room whatever, the scene of the crime."
+description = "this is a button found in room wehateverj alsdkfj ;alsdkfj; lasjdf;l aksjdf;l kjas;lkdfj ;laskdjf;laskjdf;laksjdf"
+texture = ExtResource("3_eaq8r")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_q8mjp"]
+script = ExtResource("2_oo155")
+description = "this is a bullet shell found in room whatever, the scene of the crime."
+metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
+
+[sub_resource type="Resource" id="Resource_jdad8"]
 script = ExtResource("2_oo155")
 description = "this is a coat found on the body of the murder victim. it has a hole in the back where the bullet exited the victim's body. dry blood stains are splattered along its surface."
 texture = ExtResource("5_ternb")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
-[sub_resource type="Resource" id="Resource_jdad8"]
+[sub_resource type="Resource" id="Resource_frtjd"]
 script = ExtResource("2_oo155")
 description = "an envelope torn in half, found on the body of the victim. inside is a letter. some of the words are still intact:
 
@@ -75,7 +80,18 @@ all_items = Dictionary[int, ExtResource("2_oo155")]({
 0: SubResource("Resource_iec6v"),
 1: SubResource("Resource_glms7"),
 2: SubResource("Resource_q8mjp"),
-3: SubResource("Resource_jdad8")
+3: SubResource("Resource_jdad8"),
+4: SubResource("Resource_frtjd")
+})
+collected_items = Dictionary[int, bool]({
+2: true,
+3: true,
+4: true
+})
+collected_evidence = Dictionary[int, bool]({
+0: true,
+1: true,
+2: true
 })
 all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 0: SubResource("Resource_ternb"),

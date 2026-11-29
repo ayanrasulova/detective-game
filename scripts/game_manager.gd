@@ -41,21 +41,19 @@ func _ready() -> void:
 		room_locations[rp.location_index] = rp.global_position;
 
 func browse_evidence() -> void:
-	player.can_move = false;
 	selecting_evidence = false;
 	journal_opened.emit();
-	UI.show_journal();
+	UI.show_journal(Journal.Page.Suspects);
 
 func finish_browsing_evidence() -> void:
-	player.can_move = true;
 	journal_closed.emit();
 	UI.hide_journal();
 
 func select_evidence() -> void:
-	player.can_move = false;
 	selecting_evidence = true;
 	journal_opened.emit();
-	UI.show_journal();
+	UI.show_journal(Journal.Page.Suspects);
+	await journal_closed; #wait for the user to select a piece of evidence, which closes the journal
 	pass;
 
 func finish_selecting_evidence() -> void:
@@ -65,10 +63,16 @@ func finish_selecting_evidence() -> void:
 	pass;
 
 func select_item() -> void:
-	player.can_move = false;
+	
+	if get_collected_items().is_empty():
+		selected_item = GameTypes.Items.NoItem;
+		return;
+	
 	selecting_item = true;
 	journal_opened.emit();
-	UI.show_journal();
+	UI.show_journal(Journal.Page.Items);
+	print(get_viewport().gui_get_focus_owner());
+	await journal_closed; #wait for the user to select an item, which closes the journal
 	pass;
 
 func finish_selecting_item() -> void:

@@ -23,6 +23,7 @@ const SUSPECT_NAMES : Dictionary[Suspects, String] = {
 }
 
 enum Items {
+		NoItem,
 		Button,
 		BulletShell,
 		Coat,

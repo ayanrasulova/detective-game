@@ -1,3 +1,4 @@
+class_name Journal
 extends Control
 
 const JOURNAL_EVIDENCE_ITEM = preload("uid://cm1itas2dmo8k")
@@ -55,16 +56,13 @@ func _ready() -> void:
 
 func _on_visibility_changed() -> void:
 	if not visible:
-		current_page = Page.Suspects;
-		items.hide();
-		misc.hide();
-		suspects.show();
+		reset_to_suspects_page();
 	if visible:
 		#when the journal opens
 		#populate the items grid
 		for item in items_container.get_children():
+			items_container.remove_child(item);
 			item.queue_free();
-		await get_tree().process_frame;
 
 		for item : Item in GameManager.get_collected_items():
 			var spawn : JournalItem = JOURNAL_ITEM.instantiate();
@@ -76,7 +74,6 @@ func _on_visibility_changed() -> void:
 				spawn.exclamation.hide();
 			if item.used_up: spawn.check.show();
 			else: spawn.check.hide();
-		reset_to_suspects_page();
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible and not UI.dialogue_balloon_visible:
@@ -100,11 +97,11 @@ func _unhandled_input(event: InputEvent) -> void:
 					currently_viewed_portrait = selected_portrait;
 					return;
 				elif event.is_action_pressed("ui_page_down"):
-					#moving to items page (when selecting evidence we skip the items page)
-					suspects.hide();
-					misc.show();
+					#moving to misc page (when selecting evidence we skip the items page)
 					reset_to_misc_page();
+				return;
 			
+			#normal logic
 			if event.is_action_pressed("ui_cancel"):
 				#closing journal
 				GameManager.finish_browsing_evidence();
@@ -121,8 +118,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				currently_viewed_portrait = selected_portrait;
 			elif event.is_action_pressed("ui_page_down"):
 				#moving to items page
-				suspects.hide();
-				items.show();
 				reset_to_items_page();
 			pass;
 		Page.SuspectNotes:
@@ -130,7 +125,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				if event.is_action_pressed("ui_accept"):
 					#select this piece of focused evidence
 					var focused : JournalEvidenceItem = get_viewport().gui_get_focus_owner() as JournalEvidenceItem;
-					GameManager.selected_evidence = GameManager.collected_evidence.find_key(focused);
+					GameManager.selected_evidence = GameManager.all_evidence.find_key(focused.associated_evidence);
 					if GameManager.selected_evidence == null:
 						push_error("Something has gone wrong with evidence selection.");
 					GameManager.finish_selecting_evidence();
@@ -149,9 +144,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				currently_viewed_portrait.selected = false;
 				current_page = Page.Suspects;
 			elif event.is_action_pressed("ui_page_down"):
+				#if we're selecting evidence we go to misc evidence instead
+				if GameManager.selecting_evidence:
+					reset_to_misc_page();
+					return;
 				#moving to items page
-				suspects.hide();
-				items.show();
 				reset_to_items_page();
 			pass;
 		Page.Items:
@@ -159,30 +156,41 @@ func _unhandled_input(event: InputEvent) -> void:
 				if event.is_action_pressed("ui_accept"):
 					#select the item we're focused on
 					var focused : JournalItem = get_viewport().gui_get_focus_owner() as JournalItem;
-					GameManager.selected_item = GameManager.collected_items.find_key(focused);
+					GameManager.selected_item = GameManager.all_items.find_key(focused.associated_item);
 					if GameManager.selected_item == null:
 						push_error("Something went wrong with item selection.");
+					GameManager.finish_selecting_item();
+				return;
 
 			
 			if event.is_action_pressed("ui_page_up"):
 				#move to suspects page
-				items.hide();
-				suspects.show();
 				reset_to_suspects_page();
 			elif event.is_action_pressed("ui_page_down"):
 				#move to misc page
-				items.hide();
-				misc.show();
 				reset_to_misc_page();
 			elif event.is_action_pressed("ui_cancel"):
 				#close the journal
 				GameManager.finish_browsing_evidence();
 			pass;
 		Page.Misc:
+			if GameManager.selecting_evidence:
+				#different input logic for selecting evidence
+				if event.is_action_pressed("ui_page_up"):
+					#move to suspects page
+					reset_to_suspects_page();
+				elif event.is_action_pressed("ui_accept"):
+					#select this piece of focused evidence
+					var focused : JournalEvidenceItem = get_viewport().gui_get_focus_owner() as JournalEvidenceItem;
+					GameManager.selected_evidence = GameManager.collected_evidence.find_key(focused);
+					if GameManager.selected_evidence == null:
+						push_error("Something has gone wrong with evidence selection.");
+					GameManager.finish_selecting_evidence();
+					return;
+				return;
+			
 			if event.is_action_pressed("ui_page_up"):
 				#move to items page
-				misc.hide();
-				items.show();
 				reset_to_items_page();
 			if event.is_action_pressed("ui_cancel"):
 				#close the journal
@@ -191,16 +199,20 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func reset_to_misc_page() -> void:
+	items.hide();
+	suspects.hide();
+	misc.show();
 	current_page = Page.Misc;
 	set_bumper_button_prompts(BumperButtonPrompts.Left);
 	rb_exclamation.hide();
 	if GameManager.any_unviewed_new_items() or GameManager.any_unviewed_new_suspect_evidence(): lb_exclamation.show();
 	else: lb_exclamation.hide();
 	for child in misc_container.get_children():
+		misc_container.remove_child(child);
 		child.queue_free();
 	for child in misc_container_2.get_children():
+		misc_container_2.remove_child(child);
 		child.queue_free();
-	await get_tree().process_frame;
 
 	var misc_evidence : Array[Evidence] = GameManager.get_collected_evidence().filter(func(e : Evidence): return e.associated_suspect == GameTypes.Suspects.None);
 	for ev in misc_evidence:
@@ -214,6 +226,9 @@ func reset_to_misc_page() -> void:
 		misc_container.get_child(0).grab_focus();
 	
 func reset_to_suspects_page() -> void:
+	misc.hide();
+	items.hide();
+	suspects.show();
 	current_page = Page.Suspects;
 	for child in portraits.get_children():
 		child.selected = false;
@@ -228,13 +243,15 @@ func reset_to_suspects_page() -> void:
 	set_bumper_button_prompts(BumperButtonPrompts.Right);
 	if GameManager.any_unviewed_new_items() or GameManager.any_unviewed_new_misc_evidence():
 		rb_exclamation.show();
-		print("unviewed new items or misc evidence");
 	else: rb_exclamation.hide();
 	lb_exclamation.hide();
 	portraits.get_children()[0].grab_focus();
 	pass;
 
 func reset_to_items_page() -> void:
+	suspects.hide();
+	misc.hide();
+	items.show();
 	set_bumper_button_prompts(BumperButtonPrompts.Both);
 	if GameManager.any_unviewed_new_suspect_evidence(): lb_exclamation.show();
 	else: lb_exclamation.hide();
@@ -243,6 +260,7 @@ func reset_to_items_page() -> void:
 	current_page = Page.Items;
 	if items_container.get_child_count() > 0:
 		items_container.get_child(0).grab_focus();
+		print(get_viewport().gui_get_focus_owner());
 	else:
 		info.text = "you haven't collected any items yet.";
 	pass;
@@ -253,9 +271,8 @@ func populate_suspect_notes_list(suspect : GameTypes.Suspects) -> void:
 	filtered_evidence = GameManager.get_collected_evidence().filter(func(e : Evidence): return e.associated_suspect == suspect );
 	
 	for child in evidence_list.get_children():
+		evidence_list.remove_child(child);
 		child.queue_free();
-	
-	await get_tree().process_frame;
 	
 	for evidence in filtered_evidence:
 		var new_list_element : JournalEvidenceItem = JOURNAL_EVIDENCE_ITEM.instantiate();
@@ -297,6 +314,11 @@ func set_portraits_focusable() -> void:
 		portrait.focus_mode = Control.FOCUS_ALL;
 
 func set_bumper_button_prompts(value : BumperButtonPrompts) -> void:
+	if GameManager.selecting_item:
+		lb_prompt.modulate.a = 0;
+		rb_prompt.modulate.a = 0;
+		return;
+	
 	match value:
 		BumperButtonPrompts.Left:
 			lb_prompt.modulate.a = 1;

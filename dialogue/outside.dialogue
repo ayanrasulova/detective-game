@@ -7,14 +7,21 @@ Go inside?
 => END
 
 ~ dumpster
-You: There's something here.
-- Pick it up.
-	$> collect_item(GameTypes.Items.Envelope)
+You: What should I do?
+- Present Evidence
+	$> select_evidence()
+	if selected_evidence == Evidence.Enum.HasGun:
+		Grandma: Yes, I have a fine weapon. [wait="ui_accept"]So what?
+	else:
+		Grandma: I don't see how that's relevant.
+		You: [wave](I agree...)
 	=> END
-- Get the scoop.
-	$> collect_evidence(Evidence.Enum.HasGun)
-	You: Just what I was looking for.
-	=> END
-- Get misc.
-	$> collect_evidence(Evidence.Enum.MiscTest1)
+- Present Item
+	$> select_item()
+	if selected_item == GameTypes.Items.Coat:
+		You: I selected the coat.
+	elif selected_item == GameTypes.Items.BulletShell:
+		You: That's the bullet shell.
+	else:
+		You: I selected something else.
 	=> END

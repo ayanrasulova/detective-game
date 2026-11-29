@@ -12,7 +12,7 @@ var selecting_evidence : bool = false;
 @onready var room_indicator_label: RichTextLabel = $RoomIndicator/RichTextLabel
 @onready var room_indicator_animation: AnimationPlayer = $RoomIndicator/AnimationPlayer
 
-@onready var journal: Control = $Journal
+@onready var journal: Journal = $Journal
 
 
 func start_dialogue(dialogue_filename : String) -> void:
@@ -49,9 +49,13 @@ func show_room_indicator(room_name : String) -> void:
 	pass;
 
 
-func show_journal() -> void:
+func show_journal(page : Journal.Page) -> void:
 	journal.show();
 	journal_visible = true;
+	match page:
+		Journal.Page.Suspects: journal.reset_to_suspects_page();
+		Journal.Page.Items: journal.reset_to_items_page();
+		Journal.Page.Misc: journal.reset_to_misc_page();
 	pass;
 
 func hide_journal() -> void:
