@@ -131,14 +131,16 @@ bg_color = Color(0.44705883, 0.34117648, 0.20784314, 1)
 corner_radius_top_left = 20
 corner_radius_bottom_left = 20
 expand_margin_left = 15.0
-expand_margin_bottom = 9.0
+expand_margin_top = 6.0
+expand_margin_bottom = 6.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lnfrs"]
 bg_color = Color(0.5764706, 0.49411765, 0.28235295, 1)
 corner_radius_top_left = 20
 corner_radius_bottom_left = 20
 expand_margin_left = 15.0
-expand_margin_bottom = 9.0
+expand_margin_top = 6.0
+expand_margin_bottom = 6.0
 
 [sub_resource type="Animation" id="Animation_b0074"]
 length = 0.001
@@ -572,6 +574,7 @@ theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
 theme_override_colors/font_disabled_color = Color(0.29411766, 0.21960784, 0.11764706, 1)
+theme_override_font_sizes/font_size = 36
 theme_override_styles/normal = SubResource("StyleBoxFlat_b0074")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_lnfrs")
 theme_override_styles/hover = SubResource("StyleBoxFlat_lnfrs")

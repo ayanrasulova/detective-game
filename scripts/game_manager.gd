@@ -161,4 +161,3 @@ func muffle_city_ambiance(muffled : bool) -> void:
 	
 	if not muffled:
 		tween.tween_callback(AudioServer.set_bus_effect_enabled.bind(city_ambiance_bus, 0, false))
-
