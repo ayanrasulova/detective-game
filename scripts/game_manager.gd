@@ -1,12 +1,33 @@
 extends Node
 var player : Player;
 
+
+@export var all_items : Dictionary[GameTypes.Items, Item];
+@export var collected_items : Dictionary[GameTypes.Items, bool];
+
+@export var collected_evidence : Dictionary[Evidence.Enum, bool];
+@export var all_evidence: Dictionary[Evidence.Enum, Evidence];
+
 #for city ambiance sound
 @onready var city_ambiance_bus: int = AudioServer.get_bus_index("City Ambiance")
 @onready var city_ambiance_lowpass: AudioEffectLowPassFilter = AudioServer.get_bus_effect(city_ambiance_bus, 0)
 
 var room_locations : Dictionary[RoomPoint.RoomPoints, Vector2] = {};
 var last_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
+
+
+signal evidence_collected;
+signal journal_opened;
+signal journal_closed;
+signal new_evidence_viewed;
+var selecting_evidence : bool = false;
+var selecting_item : bool = false;
+
+var selected_item : GameTypes.Items;
+var selected_evidence : Evidence.Enum;
+
+func viewed_new_evidence() -> void:
+	new_evidence_viewed.emit();
 
 func _ready() -> void:
 	await get_tree().root.ready;
@@ -18,6 +39,91 @@ func _ready() -> void:
 	for point in room_points:
 		var rp := point as RoomPoint;
 		room_locations[rp.location_index] = rp.global_position;
+
+func browse_evidence() -> void:
+	selecting_evidence = false;
+	journal_opened.emit();
+	UI.show_journal(Journal.Page.Suspects);
+
+func finish_browsing_evidence() -> void:
+	journal_closed.emit();
+	UI.hide_journal();
+
+func select_evidence() -> void:
+	selecting_evidence = true;
+	journal_opened.emit();
+	UI.show_journal(Journal.Page.Suspects);
+	await journal_closed; #wait for the user to select a piece of evidence, which closes the journal
+	pass;
+
+func finish_selecting_evidence() -> void:
+	selecting_evidence = false;
+	journal_closed.emit();
+	UI.hide_journal();
+	pass;
+
+func select_item() -> void:
+	
+	if get_collected_items().is_empty():
+		selected_item = GameTypes.Items.NoItem;
+		return;
+	
+	selecting_item = true;
+	journal_opened.emit();
+	UI.show_journal(Journal.Page.Items);
+	print(get_viewport().gui_get_focus_owner());
+	await journal_closed; #wait for the user to select an item, which closes the journal
+	pass;
+
+func finish_selecting_item() -> void:
+	selecting_item = false;
+	journal_closed.emit();
+	UI.hide_journal();
+	pass;
+
+func collect_item(id : GameTypes.Items) -> void:
+	if collected_items.has(id):
+		return;
+	collected_items[id] = true;
+	evidence_collected.emit();
+
+func has_item(id : GameTypes.Items) -> bool:
+	return collected_items.has(id);
+
+func get_collected_items() -> Array[Item]:
+	var result : Array[Item] = [];
+	for id in collected_items:
+		result.append(all_items[id]);
+	return result;
+
+func make_item_used_up(id : GameTypes.Items) -> void:
+	if not collected_items.has(id): return;
+	else: all_items.get(id).used_up = true;
+
+func any_unviewed_new_items() -> bool:
+	return not get_collected_items().filter(func(i : Item): return i.new).is_empty();
+
+
+func collect_evidence(id : Evidence.Enum) -> void:
+	if collected_evidence.has(id):
+		return;
+	collected_evidence[id] = true;
+	evidence_collected.emit();
+
+func has_evidence(id : Evidence.Enum) -> bool:
+	return collected_evidence.has(id);
+
+func get_collected_evidence() -> Array[Evidence]:
+	var result : Array[Evidence] = [];
+	for id in collected_evidence:
+		result.append(all_evidence[id]);
+	return result;
+
+func any_unviewed_new_suspect_evidence() -> bool:
+	return not get_collected_evidence().filter(func(e : Evidence): return e.associated_suspect != GameTypes.Suspects.None and e.new).is_empty();
+
+func any_unviewed_new_misc_evidence() -> bool:
+	return not get_collected_evidence().filter(func(e : Evidence): return e.associated_suspect == GameTypes.Suspects.None and e.new).is_empty();
 
 
 func teleport_player_to_room_point(point : RoomPoint.RoomPoints) -> void:
@@ -44,7 +150,6 @@ func go_to_room(point : RoomPoint.RoomPoints) -> void:
 	elif (last_room_point != RoomPoint.RoomPoints.OutsideSpawn or last_room_point != RoomPoint.RoomPoints.OutsideDoor and 
 		point == RoomPoint.RoomPoints.OutsideDoor):
 		muffle_city_ambiance(false);
-	
 	
 	last_room_point = point;
 
