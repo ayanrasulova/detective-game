@@ -32,29 +32,35 @@ You: Oh ya, that's why I'm here.
 # If you chose to talk to the super who's working outside
 # TODO: set a conditional so that dialogue goes straight to crime_scene_question if you re-interact? 
 ~ super_outside
-Super: Never thought something like this could happen in [i]my[/i] building.
+Super: Never thought something like this could happen in my building.
 You: It's a doggy dog world out there.
 Super: What?
 You: It's a doggy dog world out there.
 Super: You mean dog eat dog?
 You: Why would they do that? That's disgusting.
 Super: nevermind...
-In Your Head: Why does he talk like that? Is it possible that this, yes, [i][b]THIS[/i][/b] man is the one responsible for such a heinous act as murder? 
-In Your Head: This must be the truth, look at him, look him in the eyes! This perpetrator of the original sin is right in front of you! Now is your chance!
+You: (Why does he talk like that? Is it possible that this, yes, THIS man is the one responsible for such a heinous act as murder?)
+You: (This must be the truth, look at him, look him in the eyes! This perpetrator of the original sin is right in front of you! Now is your chance!)
 - Look him in the eyes
-	In Your Head: You look at him, he looks back. In an instant, a thousand universes extend out before your eyes. You see another life, you're happy, and... [i]he's there too[/i].
-	In Your Head: You understand him now. He's kind, he's helpful, he just wants to make a change in the world. He could never do something so cruel.
-	In Your Head: Your heart skips a beat, you stutter for a second. You've never loved a man before. Say something to him, something, [i][b]ANYTHING[/b][/i]!
-	You: .... [wait = 2] ..........
+	You: (You look at him, he looks back. In an instant, a thousand universes extend out before your eyes.)
+	You: (You see another life, you're happy, and... HE'S there too.)
+	You: (You understand him now. He's kind, he's helpful, he just wants to make a change in the world. He could never do something so cruel.)
+	You: (Your heart skips a beat, you stutter for a second. You've never loved a man before. Say something to him, something, ANYTHING!)
+	You: .... ..........
 	Super: ....
-	In Your Head: You coward. What does it matter anyway, he could never love you as you are now.
+	You: (You coward. What does it matter anyway, he could never love you as you are now.)
 	
 => crime_scene_question
 
 ~ crime_scene_question
-- Ask where the crime happened
+- Where's the body?
 	You: Where did the dogs eat the other dogs?
 	Super: If you're talking about where the body was found, it's room 11, first floor on the left.
+	You: (A perfect answer from a perfect man. It hurts to even look at him.)
+	You: (All you can think about is what could have been.)
+	Super: Are you crying?
+	You: This is how detectives sweat.
+	You: (He can't see you vulnerable, be strong you pathetic wretch!)
 	# I set it up like this cuz so that the user can repeat dialogue
 	=> crime_scene_question 
 - Leave
