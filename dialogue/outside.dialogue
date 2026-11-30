@@ -30,6 +30,7 @@ You: Oh ya, that's why I'm here.
 # ANIMATION: return to normal view
 
 # If you chose to talk to the super who's working outside
+# TODO: set a conditional so that dialogue goes straight to crime_scene_question if you re-interact? 
 ~ super_outside
 Super: Never thought something like this could happen in [i]my[/i] building.
 You: It's a doggy dog world out there.
@@ -55,7 +56,6 @@ In Your Head: This must be the truth, look at him, look him in the eyes! This pe
 	You: Where did the dogs eat the other dogs?
 	Super: If you're talking about where the body was found, it's room 11, first floor on the left.
 	# I set it up like this cuz so that the user can repeat dialogue
-	# TODO: set a conditional so that dialogue goes straight to here if you re-interact? 
 	=> crime_scene_question 
 - Leave
 	=> END
