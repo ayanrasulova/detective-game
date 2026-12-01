@@ -4,3 +4,24 @@
 	=> END
 - Nevermind
 	=> END
+	
+	
+# This is the bar, Ollie's reveal will happen here and is a key point
+# Additionally, this is where grandma confesses to sleeping with the businessman
+# Both of these rely on conditionals that will be handled by the dialogue_conditions - 
+# - script.
+
+
+
+~ bartender_interact
+Bartender: What'll it be today?
+You: I'd like to ask some questions.
+Bartender: Go ahead.
+~ bartender_questions
+- Ask about crime
+	You: What do you know about the murder?
+	Bartender: Not much. I just started two days ago actually so I wasn't around when it happened.
+# TODO: INSERT OTHER QUESTIONS HERE, AS STORY PROGRESSES MORE DIALOGUE SHOULD BE AVAILABLE
+- Leave
+	Bartender: See you next time...
+	=> END
