@@ -83,8 +83,13 @@ You: (This must be the truth, look at him, look him in the eyes! This perpetrato
 	You: (All you can think about is what could have been.)
 	Super: Are you crying?
 	You: This is how detectives sweat.
-	You: (He can't see you vulnerable, be strong you pathetic wretch!)
+	You: (He can't see you vulnerable, be strong you pathetic [i]wretch![/i])
 	# I set it up like this cuz so that the user can repeat dialogue
-	=> crime_scene_question 
+	=> leave 
 - Leave
+	=> END
+	
+	
+~ leave 
+- Leave 
 	=> END
