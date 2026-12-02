@@ -7,3 +7,42 @@
 	
 	
 # This is the femme fatale's room
+
+~ femme_talk
+{{DialogueConditions.femme_name}}: How do you do detective?
+You: Detective's my name and investigation is my game. I'm here to do one thing and one thing only,
+You: and that's finding out who the hell killed that guy downstairs.
+{{DialogueConditions.femme_name}}: Well my, aren't you busy?
+You: You know it, I'm hot shit and I got to split.. split this case wide open that is..
+{{DialogueConditions.femme_name}}: You have such a way with words.
+- What do you know
+You: Smooth words helps the brain grow, now tell me everything you know.
+set DialogueConditions.femme_name = "Veronica"
+{{DialogueConditions.femme_name}}: The name's Veronica. I've been living here for a couple years now. I was close to Saul, he's the type of neighbor you get to know well.
+{{DialogueConditions.femme_name}}: Oh Saul, what did you get yourself into?
+
+- How close were you
+You: How close were you two? How well did he know you?
+Veronica: Do you always do that? The rhyming?
+You: (You can't stop it, perhaps you've chosen the wrong profession...)
+{{DialogueConditions.femme_name}}: We were good friends. My now ex-husband was always jealous of us. We saw each other daily, just killing the time.
+# TODO: record jealousy motive in notebook
+
+~ leave_femme_talk
+- Leave
+You: I've got the rhymes what can I say, if only I had the skills to save the day... goodbye.
+{{DialogueConditions.femme_name}}: Until next time, detective..
+You: (Note to self, find musical talent agent... or perhaps poet)
+=> END
+
+
+~ button_confrontation
+You: Saul's coat had the same buttons as the one I found under your bed. [wave]Care to explain yourself? 
+
+
+
+
+~ leave_femme_dialogue
+You: I have to go now.
+{{DialogueConditions.femme_name}}: Goodbye, [wave] detective.
+=> END
