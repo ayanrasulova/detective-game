@@ -6,37 +6,6 @@ Go inside?
 - Nevermind
 => END
 
-~ dumpster
-You: What should I do?
-- Present Evidence
-	$> select_evidence()
-	if selected_evidence == Evidence.Enum.HasGun:
-		Grandma: Yes, I have a fine weapon. [wait="ui_accept"]So what?
-	else:
-		Grandma: I don't see how that's relevant.
-		You: [wave][i](I agree...)
-	=> END
-- Present Item
-	$> select_item()
-	if selected_item == GameTypes.Items.Coat:
-		You: I selected the coat.
-	elif selected_item == GameTypes.Items.BulletShell:
-		You: Let's say I'm some person who reacts to the bullet shell.
-		You: They'd be like, [i][wave]uhh. i don't know what that is!
-		You: [color=orange][wave][i](I think I'm onto something...)
-		$> select_evidence()
-		if selected_evidence == Evidence.Enum.HasGun:
-			You: [b]AND the Grandma had the same gun!
-			You: Or something like that.
-			=> END
-		else:
-			Grandma: I don't see how that's relevant.
-			You: Shucks.
-			=> END
-	else:
-		You: I selected something else.
-	=> END
-	
 # At the start of the game before anything else, you wake up in a dumpster and in your hungover haze,
 # you have no clue why you were here
 ~ wake_up
