@@ -4,3 +4,66 @@
 	=> END
 - Nevermind
 	=> END
+	
+
+# This is the crime scene room, in it is the squatter and a few interactable items:
+# Branded jacket with a missing button, all the buttons have the brand name, making the missing one easy to identify
+# A shady letter from somebody that could be the potential killer, the name at the bottom is torn though, only revealing the first two letters
+# Bullet casings from the murder (specific calibre, .22 LR)
+
+#TODO: add evidence to journal
+~ coat_interact
+You: (A coat. The brand name MacGregor is etched into every button. It seems like one is missing.)
+=> END
+
+#TODO: add evidence to journal
+~ casings_interact
+You: (Bullet casings, .22 LR.)
+=> END 
+
+
+#TODO: add evidence to journal
+#ANIMATION: potentially show the letter when this interaction happens?
+~ letter_interact
+You: (A letter addressed to John Niceguy. The message appears ominous but the signature at the end is torn up, all that's left is '-Fr'.)
+=> END
+
+~ squatter_talk
+Squatter: Sorry dude I found this place first, find another empty apartment.
+You: I'm a detective, here to detect. Don't make me detect you.
+Squatter: Oh, uh, right, sorry. Still not leaving though.
+
+
+~ squatter_interview
+- Ask some questions
+	You: Can I ask you a few questions?
+	Squatter: Go ahead.
+	~ squatter_questions
+	- Were you there
+		You: Where were you the night of the crime?
+		Squatter: I was looking for a place to stay for the night when I heard a scream.
+		Squatter: Curiosity got the better of me, so I peeked inside and there he was.
+		Squatter: It's not my ideal living arrangements, but times are tough.
+		Squatter: If you don't believe me, you can ask the bartender across the hall.
+		=> squatter_questions
+	- Did you see stuff
+		You: Have you seen anything strange during your time here?
+		Squatter: Well, not long after I got here, someone else entered the room. 
+		Squatter: I couldn't see them very well but they took out the letter over there and tore it up.
+		Squatter: I don't think they saw me in the dark, but they took off after that.
+		=> squatter_questions
+	- Go for gold
+		You: How can I find the killer?
+		Squatter: Isn't that your job? 
+		- Recover
+			You: Yes... 
+			You: That was a detective test
+			You: You passed
+			Squatter: Got it..
+			=> squatter_questions
+		- Deflect
+			You: I know you are but what am I?
+			Squatter: ....
+			=> squatter_questions
+	- Leave
+=> END
