@@ -14,6 +14,8 @@ var selecting_evidence : bool = false;
 
 @onready var journal: Journal = $Journal
 
+@onready var blackout = $Blackout
+
 
 func start_dialogue(dialogue_filename : String) -> void:
 	if dialogue_balloon_visible:

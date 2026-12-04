@@ -8,6 +8,7 @@
 [ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="6_nwivn"]
 [ext_resource type="Texture2D" uid="uid://ck823adtbkxje" path="res://sprites/world/interactable-objects/body.png" id="6_s45o2"]
 [ext_resource type="Texture2D" uid="uid://2pxx2s0y0hyg" path="res://sprites/interactable-objects/bullet_case.png" id="7_tqk6v"]
+[ext_resource type="PackedScene" uid="uid://vkhrvaa3j35j" path="res://scenes/free_on_item_pickup.tscn" id="9_6hj8b"]
 [ext_resource type="Texture2D" uid="uid://dsduutejrhtot" path="res://sprites/world/interactable-objects/letter.png" id="9_ijgog"]
 [ext_resource type="Texture2D" uid="uid://b8w5n518vqo14" path="res://sprites/world/interactable-objects/squatter.png" id="10_ijgog"]
 
@@ -170,6 +171,9 @@ material = SubResource("ShaderMaterial_ijgog")
 position = Vector2(152.07898, 55.118774)
 texture = ExtResource("7_tqk6v")
 
+[node name="FreeOnItemPickup" parent="BulletCase" unique_id=75843584 instance=ExtResource("9_6hj8b")]
+item_to_look_for = 2
+
 [node name="Letter" type="Node2D" parent="." unique_id=97215091]
 position = Vector2(55.85179, 81.04251)
 
@@ -191,6 +195,9 @@ shape = SubResource("CircleShape2D_7pru3")
 material = SubResource("ShaderMaterial_6hj8b")
 position = Vector2(152.07898, 55.118774)
 texture = ExtResource("9_ijgog")
+
+[node name="FreeOnItemPickup" parent="Letter" unique_id=1424526231 instance=ExtResource("9_6hj8b")]
+item_to_look_for = 4
 
 [node name="Squatter" type="Node2D" parent="." unique_id=1081791964]
 position = Vector2(55.85179, 81.04251)

@@ -8,9 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://wlnrbae31ahs" path="res://sprites/ui/lb.png" id="5_8dubc"]
 [ext_resource type="Texture2D" uid="uid://d1mriynljiw80" path="res://sprites/ui/rb.png" id="6_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://xvjm0qe3gjjb" path="res://sprites/ui/back_button.png" id="6_vdcm2"]
+[ext_resource type="Texture2D" uid="uid://c6y664n2m725j" path="res://sprites/portraits/unknown.png" id="8_cof4p"]
 [ext_resource type="Texture2D" uid="uid://b82c2k6j5aeks" path="res://sprites/ui/journal_button.png" id="8_ktti3"]
 [ext_resource type="Texture2D" uid="uid://daj1fhr563gma" path="res://sprites/portraits/femme.png" id="8_vsj0x"]
 [ext_resource type="PackedScene" uid="uid://dtrma626esrdy" path="res://scenes/journal_portrait.tscn" id="9_6rmj2"]
+[ext_resource type="Texture2D" uid="uid://k00en6qe2np7" path="res://sprites/portraits/squatter.png" id="9_h1mc3"]
 [ext_resource type="Script" uid="uid://cm2lwnmu3tirf" path="res://scripts/scale_on_button_press.gd" id="10_qsv74"]
 [ext_resource type="Script" uid="uid://bmwh81hou1ia4" path="res://scripts/journal_indicator.gd" id="10_vdcm2"]
 [ext_resource type="Script" uid="uid://clefoe3uat7mk" path="res://scripts/collected_evidence_indicator.gd" id="12_6rmj2"]
@@ -482,6 +484,7 @@ focus_neighbor_right = NodePath("../Businessman")
 focus_neighbor_bottom = NodePath("../Fatale")
 focus_next = NodePath("../Businessman")
 focus_mode = 2
+texture = ExtResource("8_cof4p")
 suspect = 3
 
 [node name="Businessman" parent="Journal/TextureRect/Suspects/Portraits" unique_id=268197582 instance=ExtResource("9_6rmj2")]
@@ -496,6 +499,7 @@ focus_neighbor_bottom = NodePath("../Super")
 focus_next = NodePath("../Fatale")
 focus_previous = NodePath("../Goon")
 focus_mode = 2
+texture = ExtResource("8_cof4p")
 suspect = 2
 
 [node name="Super" parent="Journal/TextureRect/Suspects/Portraits" unique_id=381919879 instance=ExtResource("9_6rmj2")]
@@ -511,6 +515,7 @@ focus_neighbor_bottom = NodePath("../Squatter")
 focus_next = NodePath("../Grandma")
 focus_previous = NodePath("../Fatale")
 focus_mode = 2
+texture = ExtResource("8_cof4p")
 suspect = 5
 
 [node name="Fatale" parent="Journal/TextureRect/Suspects/Portraits" unique_id=562886587 instance=ExtResource("9_6rmj2")]
@@ -531,11 +536,12 @@ suspect = 1
 
 [node name="Grandma" parent="Journal/TextureRect/Suspects/Portraits" unique_id=86412289 instance=ExtResource("9_6rmj2")]
 layout_mode = 0
-offset_left = 334.99997
-offset_top = 666.0
-offset_right = 491.23868
-offset_bottom = 875.21234
+offset_left = 321.00003
+offset_top = 657.0
+offset_right = 477.23874
+offset_bottom = 866.21234
 rotation = -0.054398447
+scale = Vector2(1.1323855, 1.1323855)
 focus_neighbor_top = NodePath("../Fatale")
 focus_neighbor_right = NodePath("../Squatter")
 focus_next = NodePath("../Squatter")
@@ -546,15 +552,17 @@ metadata/_edit_pinned_properties_ = [&"suspect"]
 
 [node name="Squatter" parent="Journal/TextureRect/Suspects/Portraits" unique_id=2082612432 instance=ExtResource("9_6rmj2")]
 layout_mode = 0
-offset_left = 524.0
-offset_top = 645.99994
-offset_right = 680.2388
-offset_bottom = 855.2123
-rotation = 0.18075463
+offset_left = 501.00006
+offset_top = 646.0
+offset_right = 657.23883
+offset_bottom = 855.21234
+rotation = 0.07665508
+scale = Vector2(1.1261927, 1.1261927)
 focus_neighbor_left = NodePath("../Grandma")
 focus_neighbor_top = NodePath("../Super")
 focus_previous = NodePath("../Grandma")
 focus_mode = 2
+texture = ExtResource("9_h1mc3")
 suspect = 4
 
 [node name="SuspectsText" type="RichTextLabel" parent="Journal/TextureRect/Suspects" unique_id=1202597279]
@@ -836,3 +844,12 @@ horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CollectedEvidenceIndicator" unique_id=574018776]
 libraries/ = SubResource("AnimationLibrary_vsj0x")
+
+[node name="Blackout" type="ColorRect" parent="." unique_id=1766719517]
+visible = false
+z_index = 4096
+offset_right = 1459.0
+offset_bottom = 1095.0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+color = Color(0, 0, 0, 1)

@@ -32,7 +32,7 @@ metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_frtjd"]
 script = ExtResource("2_oo155")
-description = "An envelope torn apart, found near the body of the victim. Inside is a letter. The writing is really ominous... but the signature at the end is all torn up. All that's left is:
+description = "An envelope torn apart, found near the victim. Inside is a letter. The writing is really ominous... but the signature at the end is all torn up. All that's left is:
 
 \"Tonight ... finish thi....
 
@@ -74,8 +74,15 @@ associated_suspect = 7
 evidence_string_description = "miscellaneous evidence 2"
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
+[sub_resource type="Resource" id="Resource_0rse5"]
+script = ExtResource("2_glms7")
+associated_suspect = 7
+evidence_string_description = "The victim was wearing a coat branded \"MacGregor\", with one button missing."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
 [node name="GameManager" type="Node" unique_id=237939849]
 script = ExtResource("1_hwd4i")
+do_start_sequence = true
 all_items = Dictionary[int, ExtResource("2_oo155")]({
 0: SubResource("Resource_iec6v"),
 1: SubResource("Resource_glms7"),
@@ -83,23 +90,12 @@ all_items = Dictionary[int, ExtResource("2_oo155")]({
 3: SubResource("Resource_jdad8"),
 4: SubResource("Resource_frtjd")
 })
-collected_items = Dictionary[int, bool]({
-2: true,
-3: true,
-4: true
-})
-collected_evidence = Dictionary[int, bool]({
-0: true,
-1: true,
-2: true,
-3: true,
-4: true
-})
 all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 0: SubResource("Resource_ternb"),
 1: SubResource("Resource_oo155"),
 2: SubResource("Resource_udu3i"),
 3: SubResource("Resource_j3pel"),
 4: SubResource("Resource_ts7x6"),
-5: SubResource("Resource_k4jhu")
+5: SubResource("Resource_k4jhu"),
+6: SubResource("Resource_0rse5")
 })

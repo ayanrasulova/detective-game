@@ -1,7 +1,10 @@
 extends Node
 var player : Player;
 
+@export_category("Debug/Progress")
+@export var do_start_sequence : bool = false;
 
+@export_category("Evidence")
 @export var all_items : Dictionary[GameTypes.Items, Item];
 @export var collected_items : Dictionary[GameTypes.Items, bool];
 
@@ -15,7 +18,7 @@ var player : Player;
 var room_locations : Dictionary[RoomPoint.RoomPoints, Vector2] = {};
 var last_room_point : RoomPoint.RoomPoints = RoomPoint.RoomPoints.OutsideSpawn;
 
-
+signal item_collected(item : GameTypes.Items);
 signal evidence_collected;
 signal journal_opened;
 signal journal_closed;
@@ -39,6 +42,21 @@ func _ready() -> void:
 	for point in room_points:
 		var rp := point as RoomPoint;
 		room_locations[rp.location_index] = rp.global_position;
+	
+	if do_start_sequence:
+		start_sequence();
+
+func start_sequence() -> void:
+	UI.blackout.show();
+	player.can_move = false;
+	UI.start_dialogue_resource_at_label(preload("res://dialogue/outside.dialogue"), "wake_up", self);
+	pass;
+
+func has_any_evidence() -> bool:
+	return not collected_evidence.is_empty();
+
+func has_any_items() -> bool:
+	return not collected_items.is_empty();
 
 func browse_evidence() -> void:
 	selecting_evidence = false;
@@ -86,6 +104,7 @@ func collect_item(id : GameTypes.Items) -> void:
 		return;
 	collected_items[id] = true;
 	evidence_collected.emit();
+	item_collected.emit(id);
 
 func has_item(id : GameTypes.Items) -> bool:
 	return collected_items.has(id);

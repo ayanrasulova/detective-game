@@ -20,7 +20,7 @@ Bartender: Go ahead.
 ~ bartender_questions
 - Ask about crime
 	You: What do you know about the murder?
-	Bartender: Not much. I just started two days ago actually so I wasn't around when it happened.
+	Bartender: Not much mister. Actually, I just started two days ago. I wasn't around when it happened.
 # TODO: INSERT OTHER QUESTIONS HERE, AS STORY PROGRESSES MORE DIALOGUE SHOULD BE AVAILABLE
 - Leave
 	Bartender: See you next time...

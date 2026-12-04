@@ -158,6 +158,8 @@ func apply_dialogue_line() -> void:
 
 	if FileAccess.file_exists(portrait_path): portrait.texture = load(portrait_path);
 	else: portrait.texture = null;
+	
+	if dialogue_line.has_tag("noportrait"): portrait.texture = null;
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line

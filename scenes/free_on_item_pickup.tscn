@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://vkhrvaa3j35j"]
+
+[ext_resource type="Script" uid="uid://bryjfkqovl86s" path="res://scripts/free_on_item_pickup.gd" id="1_ce174"]
+
+[node name="FreeOnItemPickup" type="Node" unique_id=75843584]
+script = ExtResource("1_ce174")

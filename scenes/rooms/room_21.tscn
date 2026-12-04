@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgl1o8rqhb62v"]
 
-[ext_resource type="Texture2D" uid="uid://badett7awhwlv" path="res://sprites/world/rooms/roomfloor2.png" id="1_fgqng"]
+[ext_resource type="Texture2D" uid="uid://d103w3p4ssntc" path="res://sprites/world/rooms/goonroomfull.png" id="1_fgqng"]
 [ext_resource type="Texture2D" uid="uid://m48klnefdbhd" path="res://sprites/world/flood_light.png" id="2_fdway"]
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_75xt1"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_tnou1"]

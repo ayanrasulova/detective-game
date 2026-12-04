@@ -619,6 +619,7 @@ theme_override_constants/separation = 20
 alignment = 2
 script = ExtResource("3_1j1j0")
 response_template = NodePath("Button")
+hide_failed_responses = true
 
 [node name="Button" type="Button" parent="Balloon/ResponsesMenu" unique_id=388090641]
 custom_minimum_size = Vector2(600, 0)
