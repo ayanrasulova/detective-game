@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dxij55o06x20e" path="res://scripts/journal_portrait.gd" id="2_kkc37"]
 [ext_resource type="Texture2D" uid="uid://dqe42de2hmk2o" path="res://sprites/ui/evidence_button.png" id="2_vlpis"]
 [ext_resource type="FontFile" uid="uid://dc8m0w3ym3jea" path="res://fonts/Mom«t___.ttf" id="4_kkc37"]
+[ext_resource type="AudioStream" uid="uid://c8hdqv8w0axs6" path="res://sounds/hover.ogg" id="5_r0h7b"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7dvkv"]
 bg_color = Color(1, 0.7666667, 0, 0.4745098)
@@ -74,3 +75,7 @@ bbcode_enabled = true
 text = "[wave]! "
 scroll_active = false
 horizontal_alignment = 2
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=133994550]
+unique_name_in_owner = true
+stream = ExtResource("5_r0h7b")

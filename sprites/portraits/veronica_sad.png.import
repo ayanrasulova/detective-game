@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daj1fhr563gma"
-path="res://.godot/imported/femme.png-dee27a7aba234e8a5941a6e16397ea42.ctex"
+uid="uid://blsovor7sivbq"
+path="res://.godot/imported/veronica_sad.png-b969ce05feffdfb7a42c121774a4b807.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/portraits/femme.png"
-dest_files=["res://.godot/imported/femme.png-dee27a7aba234e8a5941a6e16397ea42.ctex"]
+source_file="res://sprites/portraits/veronica_sad.png"
+dest_files=["res://.godot/imported/veronica_sad.png-b969ce05feffdfb7a42c121774a4b807.ctex"]
 
 [params]
 

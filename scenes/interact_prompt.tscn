@@ -5,6 +5,7 @@
 [ext_resource type="FontFile" uid="uid://dc8m0w3ym3jea" path="res://fonts/Mom«t___.ttf" id="2_dg0nu"]
 [ext_resource type="Texture2D" uid="uid://cnxcnafdiclt5" path="res://sprites/ui/circle.png" id="3_dg0nu"]
 [ext_resource type="Texture2D" uid="uid://kxlw74ndcem8" path="res://sprites/ui/outline.png" id="4_84sxy"]
+[ext_resource type="AudioStream" uid="uid://c8hdqv8w0axs6" path="res://sounds/hover.ogg" id="6_wb7ae"]
 
 [sub_resource type="Animation" id="Animation_84sxy"]
 length = 0.001
@@ -132,3 +133,7 @@ expand_mode = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=348540806]
 libraries/ = SubResource("AnimationLibrary_84sxy")
+
+[node name="InteractableHoverSound" type="AudioStreamPlayer" parent="." unique_id=836481591]
+unique_name_in_owner = true
+stream = ExtResource("6_wb7ae")

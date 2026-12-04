@@ -11,6 +11,7 @@ extends CharacterBody2D
 @onready var sprite_2d: Sprite2D = $Sprite2D;
 @onready var interaction_area: Area2D = $InteractionBox
 @onready var interaction_collision_shape: CollisionShape2D = $InteractionBox/CollisionShape2D
+@onready var walking_sound = %WalkingSound
 
 var nearby_interactables : Array[Interactable] = [];
 
@@ -56,6 +57,10 @@ func _get_nearest_interactable() -> Interactable:
 
 
 func _physics_process(delta: float) -> void:
+	#audio
+	if round(velocity.x) != 0 and not walking_sound.playing: walking_sound.play();
+	elif round(velocity.x) == 0 and walking_sound.playing: walking_sound.stop();
+	
 	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: return;
 	
 	#highlight the closest interactable

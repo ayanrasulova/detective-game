@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cqcf4wt6q72ah" path="res://sprites/player_test.png" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dw6kijhskf4hw" path="res://sprites/player_test_normal.png" id="3_dqkch"]
 [ext_resource type="Texture2D" uid="uid://col5rdsq82ste" path="res://sprites/world/glow_test.png" id="3_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://do8ytyxyienqb" path="res://sounds/walking.ogg" id="5_qlg0r"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iec6v"]
 radius = 7.0
@@ -44,3 +45,9 @@ energy = 0.25
 range_z_min = -10
 texture = ExtResource("3_qlg0r")
 texture_scale = 0.35
+
+[node name="WalkingSound" type="AudioStreamPlayer" parent="." unique_id=880665952]
+unique_name_in_owner = true
+stream = ExtResource("5_qlg0r")
+volume_db = -15.0
+parameters/looping = true

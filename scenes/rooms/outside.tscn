@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://bk3es4tw0vy5a" path="res://sprites/world/interactable-objects/dumpster.png" id="10_pbe43"]
 [ext_resource type="Texture2D" uid="uid://bl37yydkemypi" path="res://sprites/world/interactable-objects/super.png" id="12_bx4o6"]
 [ext_resource type="AudioStream" uid="uid://cafgr4656v2ql" path="res://sounds/city_ambiance.ogg" id="13_pbe43"]
+[ext_resource type="AudioStream" uid="uid://cox5qgi5gu2ke" path="res://sounds/music/i_knew_a_guy.mp3" id="16_te6dr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtddq"]
 size = Vector2(478.5, 84.5)
@@ -391,5 +392,11 @@ color = Color(0.07058824, 0.047058824, 0.047058824, 1)
 
 [node name="CityAmbiance" type="AudioStreamPlayer" parent="." unique_id=1393250539]
 stream = ExtResource("13_pbe43")
+autoplay = true
+parameters/looping = true
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=58492592]
+stream = ExtResource("16_te6dr")
+volume_db = -5.0
 autoplay = true
 parameters/looping = true

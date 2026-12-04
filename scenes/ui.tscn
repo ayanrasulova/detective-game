@@ -6,17 +6,26 @@
 [ext_resource type="Texture2D" uid="uid://ddxv2f7ylqboy" path="res://sprites/ui/journal.png" id="4_gdt2y"]
 [ext_resource type="Script" uid="uid://cwnlk33pg34oy" path="res://scripts/journal.gd" id="4_vsj0x"]
 [ext_resource type="Texture2D" uid="uid://wlnrbae31ahs" path="res://sprites/ui/lb.png" id="5_8dubc"]
+[ext_resource type="AudioStream" uid="uid://b323hcv513pt5" path="res://sounds/page_turn_1.ogg" id="5_gglip"]
+[ext_resource type="AudioStream" uid="uid://cj8fuvosmgnie" path="res://sounds/page_turn_2.ogg" id="6_0tsab"]
 [ext_resource type="Texture2D" uid="uid://d1mriynljiw80" path="res://sprites/ui/rb.png" id="6_p7vwb"]
 [ext_resource type="Texture2D" uid="uid://xvjm0qe3gjjb" path="res://sprites/ui/back_button.png" id="6_vdcm2"]
+[ext_resource type="AudioStream" uid="uid://csuhyntmarkg7" path="res://sounds/page_turn_3.ogg" id="7_i5tog"]
 [ext_resource type="Texture2D" uid="uid://c6y664n2m725j" path="res://sprites/portraits/unknown.png" id="8_cof4p"]
 [ext_resource type="Texture2D" uid="uid://b82c2k6j5aeks" path="res://sprites/ui/journal_button.png" id="8_ktti3"]
-[ext_resource type="Texture2D" uid="uid://daj1fhr563gma" path="res://sprites/portraits/femme.png" id="8_vsj0x"]
+[ext_resource type="AudioStream" uid="uid://bwvym26e1eorr" path="res://sounds/page_turn_4.ogg" id="8_rleeb"]
+[ext_resource type="Texture2D" uid="uid://daj1fhr563gma" path="res://sprites/portraits/veronica.png" id="8_vsj0x"]
 [ext_resource type="PackedScene" uid="uid://dtrma626esrdy" path="res://scenes/journal_portrait.tscn" id="9_6rmj2"]
 [ext_resource type="Texture2D" uid="uid://dlc6t4l23ao2y" path="res://sprites/portraits/super.png" id="9_f7tlh"]
 [ext_resource type="Texture2D" uid="uid://k00en6qe2np7" path="res://sprites/portraits/squatter.png" id="9_h1mc3"]
+[ext_resource type="AudioStream" uid="uid://jmqs6gs88htm" path="res://sounds/page_turn_5.ogg" id="9_wu1et"]
 [ext_resource type="Script" uid="uid://cm2lwnmu3tirf" path="res://scripts/scale_on_button_press.gd" id="10_qsv74"]
 [ext_resource type="Script" uid="uid://bmwh81hou1ia4" path="res://scripts/journal_indicator.gd" id="10_vdcm2"]
 [ext_resource type="Script" uid="uid://clefoe3uat7mk" path="res://scripts/collected_evidence_indicator.gd" id="12_6rmj2"]
+[ext_resource type="AudioStream" uid="uid://bw4w80h41k8f3" path="res://sounds/dialogue_open.ogg" id="18_8k7j3"]
+[ext_resource type="AudioStream" uid="uid://cdiqhuimbk71r" path="res://sounds/dialogue_close.ogg" id="19_jkdwc"]
+[ext_resource type="AudioStream" uid="uid://b5d7wo1cxtdxu" path="res://sounds/journal_open.ogg" id="20_ycmcx"]
+[ext_resource type="AudioStream" uid="uid://bewyip7y0yve2" path="res://sounds/journal_close.ogg" id="21_kupmu"]
 
 [sub_resource type="Animation" id="Animation_nt7q6"]
 length = 0.001
@@ -359,6 +368,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("4_vsj0x")
+page_turn_sounds = Array[AudioStream]([ExtResource("5_gglip"), ExtResource("6_0tsab"), ExtResource("7_i5tog"), ExtResource("8_rleeb"), ExtResource("9_wu1et")])
 
 [node name="PresentText" type="RichTextLabel" parent="Journal" unique_id=1601798890]
 layout_mode = 0
@@ -854,3 +864,25 @@ offset_bottom = 1095.0
 size_flags_horizontal = 6
 size_flags_vertical = 6
 color = Color(0, 0, 0, 1)
+
+[node name="DialogueOpenSound" type="AudioStreamPlayer" parent="." unique_id=1505864275]
+unique_name_in_owner = true
+stream = ExtResource("18_8k7j3")
+
+[node name="DialogueCloseSound" type="AudioStreamPlayer" parent="." unique_id=1409065289]
+unique_name_in_owner = true
+stream = ExtResource("19_jkdwc")
+
+[node name="JournalOpenSound" type="AudioStreamPlayer" parent="." unique_id=502199689]
+unique_name_in_owner = true
+stream = ExtResource("20_ycmcx")
+volume_db = -5.0
+
+[node name="JournalCloseSound" type="AudioStreamPlayer" parent="." unique_id=1692277415]
+unique_name_in_owner = true
+stream = ExtResource("21_kupmu")
+volume_db = -5.0
+
+[node name="JournalPageTurnSound" type="AudioStreamPlayer" parent="." unique_id=1476571162]
+unique_name_in_owner = true
+volume_db = -10.0

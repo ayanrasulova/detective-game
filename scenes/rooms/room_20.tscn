@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_mxtna"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_dooy7"]
 [ext_resource type="Resource" uid="uid://de3ygbs7o3erv" path="res://dialogue/room20.dialogue" id="5_sff3r"]
+[ext_resource type="Texture2D" uid="uid://2txxpeh7etup" path="res://sprites/world/interactable-objects/default_person.png" id="6_7dhm0"]
+[ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="6_mxtna"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -14,6 +16,12 @@ size = Vector2(55.5, 149)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7pru3"]
 radius = 10.429995
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mxtna"]
+shader = ExtResource("6_mxtna")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
 
 [node name="Room20" type="Node2D" unique_id=2083813813]
 
@@ -102,3 +110,26 @@ room_transition = 9
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Area2D" unique_id=54561335]
 position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Femme" type="Node2D" parent="." unique_id=1198526770]
+position = Vector2(77, 88)
+
+[node name="Area2D" type="Area2D" parent="Femme" unique_id=1995019778 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(110, 21.999998)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_dooy7")
+dialogue_resource = ExtResource("5_sff3r")
+dialogue_cue = "femme_talk"
+room_transition = 9
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Femme/Area2D" unique_id=1551918333]
+position = Vector2(-7.6293945e-06, 2)
+shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Femme" unique_id=1690127791]
+material = SubResource("ShaderMaterial_mxtna")
+position = Vector2(110, 28)
+texture = ExtResource("6_7dhm0")
+flip_h = true

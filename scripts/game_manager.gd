@@ -29,6 +29,13 @@ var selecting_item : bool = false;
 var selected_item : GameTypes.Items;
 var selected_evidence : Evidence.Enum;
 
+@onready var evidence_found_sound = %EvidenceFoundSound
+
+@onready var trash_sound = %TrashSound
+@onready var fall_out_of_dumpster_sound = %FallOutOfDumpsterSound
+@onready var ollie_hit_sound = %OllieHitSound
+
+
 func viewed_new_evidence() -> void:
 	new_evidence_viewed.emit();
 
@@ -36,6 +43,8 @@ func _ready() -> void:
 	await get_tree().root.ready;
 	#get a ref to the player
 	player = get_tree().get_first_node_in_group("Player") as Player;
+	
+	evidence_collected.connect(func(): evidence_found_sound.play());
 	
 	#store a dictionary of room points that the player can teleport to
 	var room_points = get_tree().get_nodes_in_group("RoomPoint");
@@ -186,3 +195,12 @@ func muffle_city_ambiance(muffled : bool) -> void:
 	
 	if not muffled:
 		tween.tween_callback(AudioServer.set_bus_effect_enabled.bind(city_ambiance_bus, 0, false))
+
+func trash_sound_play():
+	trash_sound.play();
+
+func fall_out_of_dumpster_sound_play():
+	fall_out_of_dumpster_sound.play();
+
+func ollie_hit_sound_play():
+	ollie_hit_sound.play();

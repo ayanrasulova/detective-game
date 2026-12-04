@@ -8,6 +8,7 @@ extends RichTextLabel
 
 @onready var exclamation : RichTextLabel = $Notification
 @onready var select_prompt: TextureRect = $SelectPrompt
+@onready var hover_sound = %HoverSound
 
 var associated_evidence : Evidence;
 
@@ -26,6 +27,7 @@ func _process(delta):
 
 func _on_focus_changed() -> void:
 	if has_focus():
+		hover_sound.play();
 		if associated_evidence.new:
 			associated_evidence.new = false;
 			GameManager.viewed_new_evidence();

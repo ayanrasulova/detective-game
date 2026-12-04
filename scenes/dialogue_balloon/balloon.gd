@@ -1,6 +1,16 @@
 extends CanvasLayer
 ## A basic dialogue balloon for use with Dialogue Manager.
 
+@export var typing_sounds: Array[AudioStream] = []
+
+@export var sound_every_n_letters: int = 2
+
+@export var pitch_variation: Vector2 = Vector2(0.95, 1.05)
+
+@onready var typing_sound_player: AudioStreamPlayer = %TypingSoundPlayer
+
+@onready var typing_return_sound_player = %TypingReturnSoundPlayer
+
 
 ## The dialogue resource
 @export var dialogue_resource: DialogueResource
@@ -85,6 +95,7 @@ var mutation_cooldown: Timer = Timer.new()
 func _ready() -> void:
 	balloon.hide()
 	Engine.get_singleton("DialogueManager").mutated.connect(_on_mutated)
+	dialogue_label.spoke.connect(_on_dialogue_label_spoke);
 
 	# If the responses menu doesn't have a next action set, use this one
 	if responses_menu.next_action.is_empty():
@@ -145,6 +156,8 @@ func apply_dialogue_line() -> void:
 
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue") + ":";
+	if dialogue_line.has_tag("name_override"):
+		character_label.text = "%s:" % dialogue_line.get_tag_value("name_override");
 
 	var portrait_path : String = "res://sprites/portraits/";
 	if not dialogue_line.character.is_empty():
@@ -202,6 +215,7 @@ func apply_dialogue_line() -> void:
 
 ## Go to the next line
 func next(next_id: String) -> void:
+	typing_return_sound_player.play()
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 
@@ -252,5 +266,16 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 	next(response.next_id)
 
+func _on_dialogue_label_spoke(letter: String, letter_index: int, _speed: float) -> void:
+	if letter in [" ", ".", ",", "!", "?", "\n"]:
+		return
+	if letter_index % sound_every_n_letters != 0:
+		return
+	if typing_sounds.is_empty():
+		return
+
+	typing_sound_player.stream = typing_sounds.pick_random()
+	typing_sound_player.pitch_scale = randf_range(pitch_variation.x, pitch_variation.y)
+	typing_sound_player.play()
 
 #endregion

@@ -13,21 +13,24 @@ Go inside?
 [#noportrait]...
 [#noportrait]It was a night like any other...
 You: [shake][speed=0.3]Ughhhhhhh.....
+$> GameManager.trash_sound_play()
 [#noportrait]The private investigator finds himself in a dumpster.
 [#noportrait]The private investigator...[wait] struggles in his stupor.
 [#noportrait]And finally,[wait] the private investigator tosses the lid of the dumpster open.
+$> GameManager.fall_out_of_dumpster_sound_play()
 [#noportrait]With all his shaky might, he slithers out from his filthy confines, and onto the street.
 You: [shake]I came here... [wait] for a reason... [wait] which was to...
 => newspaper_smack
 
 #This is when Ollie throws the newspaper
 ~ newspaper_smack
+$> GameManager.ollie_hit_sound_play()
 [#noportrait]A young boy comes pedaling down the street, and promptly pelts the investigator with the day's paper.
 You: Hey what the hell!
 Boy on Bike: Read it dummy!
 # ANIMATION: Show headline of newspaper, mentioning the murder you're here to investigate
 You: What ever happened to basic human decency-
-[#noportrait]The detective reads the headline:[wait]  [b]"GOODMAN DEAD!"[/b]
+[#noportrait]The detective reads the headline:[wait]  [b]"GOODMAN DEAD! MURDERED IN HOME!"[/b]
 You: Oh ya, that's why I'm here.[wait] Better get to it.
 # ANIMATION: return to normal view
 => END
@@ -52,7 +55,7 @@ You: ...[wait=1][wave](Something has got to change.)
 if DialogueConditions.super_intro:
 	=> crime_scene_question
 set DialogueConditions.super_intro = true
-You: This' where the murdering happening?
+You: You're the superintendent of this place. This' where the murdering happening?
 Super: Yes, sadly. Never thought something like this could happen in my building.
 You: It's a doggy dog world out there.
 Super: [speed=0.3]...[speed=1]What?

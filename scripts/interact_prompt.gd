@@ -1,5 +1,6 @@
 class_name InteractPrompt
 extends Control
+@onready var interactable_hover_sound = %InteractableHoverSound
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @export var label_offset : Vector2;
@@ -9,7 +10,9 @@ var target : Node2D = null;
 var v : bool = false;
 
 func set_target(t: Node2D) -> void:
-	if(t != null and t != target): animation_player.play("reveal");
+	if(t != null and t != target): 
+		animation_player.play("reveal");
+		interactable_hover_sound.play();
 	target = t;
 	v = t != null;
 	

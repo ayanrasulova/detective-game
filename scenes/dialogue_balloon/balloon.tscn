@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://b7xk2sxaxs7ph"]
 
 [ext_resource type="Script" uid="uid://fvntj76ebyna" path="res://scenes/dialogue_balloon/balloon.gd" id="1_s2gbs"]
+[ext_resource type="AudioStream" uid="uid://03kof54flkne" path="res://sounds/type1.ogg" id="2_5wepv"]
 [ext_resource type="Texture2D" uid="uid://bw4vddw5d20xp" path="res://sprites/ui/folder_back_slim.png" id="2_b0074"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_hfvdi"]
 [ext_resource type="FontFile" uid="uid://rulbambknwg3" path="res://fonts/CITYBURN-⌐.TTF" id="2_try7v"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_1j1j0"]
+[ext_resource type="AudioStream" uid="uid://8c40063fvfi7" path="res://sounds/type2.ogg" id="3_lg3ua"]
+[ext_resource type="AudioStream" uid="uid://bfeewrm0ltod7" path="res://sounds/type3.ogg" id="4_k45qa"]
 [ext_resource type="FontFile" uid="uid://dc8m0w3ym3jea" path="res://fonts/Mom«t___.ttf" id="5_cp45b"]
+[ext_resource type="AudioStream" uid="uid://bjy8h4cur1rhm" path="res://sounds/type4.ogg" id="5_neles"]
 [ext_resource type="Texture2D" uid="uid://ds3de55qd0f1h" path="res://sprites/ui/folder_backing.png" id="5_t4lio"]
+[ext_resource type="AudioStream" uid="uid://rftpjhajyw3" path="res://sounds/type5.ogg" id="6_8bex2"]
 [ext_resource type="Texture2D" uid="uid://c3hnposfdvgmj" path="res://sprites/portraits/you.png" id="7_lnfrs"]
 [ext_resource type="Script" uid="uid://5c6nkxfagtpr" path="res://scripts/responses_button.gd" id="9_lnfrs"]
+[ext_resource type="AudioStream" uid="uid://1n8ypasycnft" path="res://sounds/type_return.ogg" id="15_lg3ua"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_235ry"]
 content_margin_left = 6.0
@@ -474,6 +480,8 @@ _data = {
 [node name="DialogueBalloon" type="CanvasLayer" unique_id=1912754290]
 layer = 100
 script = ExtResource("1_s2gbs")
+typing_sounds = Array[AudioStream]([ExtResource("2_5wepv"), ExtResource("3_lg3ua"), ExtResource("4_k45qa"), ExtResource("5_neles"), ExtResource("6_8bex2")])
+sound_every_n_letters = 4
 
 [node name="Balloon" type="Control" parent="." unique_id=1177332107]
 unique_name_in_owner = true
@@ -651,6 +659,16 @@ libraries/ = SubResource("AnimationLibrary_cj0p5")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=963979321]
 unique_name_in_owner = true
+
+[node name="TypingSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=850347317]
+unique_name_in_owner = true
+volume_db = -10.0
+max_polyphony = 2
+
+[node name="TypingReturnSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=2051333865]
+unique_name_in_owner = true
+stream = ExtResource("15_lg3ua")
+volume_db = -10.0
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

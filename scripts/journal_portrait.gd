@@ -10,6 +10,7 @@ const SELECT_BUTTON = preload("uid://csp8vf64g71dv")
 @onready var panel: Panel = $Panel
 @onready var select_prompt: TextureRect = $SelectPrompt
 @onready var exclamation: RichTextLabel = $Exclamation
+@onready var hover_sound = %HoverSound
 
 var selected : bool = false;
 @onready var rot_dir : int = -1 if randi_range(0, 1) < 0 else 1;
@@ -25,6 +26,7 @@ func _ready() -> void:
 		select_prompt.texture = EVIDENCE_BUTTON if GameManager.selecting_evidence else SELECT_BUTTON;
 		_see_to_remove_exclamation(););
 	focus_entered.connect(func():
+		hover_sound.play();
 		z_index = 3;
 		panel.show()
 		select_prompt.show());

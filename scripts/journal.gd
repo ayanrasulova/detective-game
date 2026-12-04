@@ -18,6 +18,8 @@ enum Page {
 	Misc
 }
 
+@export var page_turn_sounds : Array[AudioStream];
+
 var current_page : Page = Page.Suspects;
 
 @onready var lb_prompt: TextureRect = $TextureRect/LBPrompt
@@ -51,6 +53,7 @@ var currently_viewed_portrait : JournalPortrait;
 @onready var present_text_animation_player : AnimationPlayer = $PresentText/AnimationPlayer
 
 @onready var animation_player = $TextureRect/AnimationPlayer
+@onready var journal_page_turn_sound = %JournalPageTurnSound
 
 
 func hide_animation() -> void:
@@ -111,6 +114,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif event.is_action_pressed("ui_page_down"):
 					#moving to misc page (when selecting evidence we skip the items page)
 					reset_to_misc_page();
+					play_page_turn_sound();
 				return;
 			
 			#normal logic
@@ -131,6 +135,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif event.is_action_pressed("ui_page_down"):
 				#moving to items page
 				reset_to_items_page();
+				play_page_turn_sound();
 			pass;
 		Page.SuspectNotes:
 			if GameManager.selecting_evidence:
@@ -159,9 +164,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				#if we're selecting evidence we go to misc evidence instead
 				if GameManager.selecting_evidence:
 					reset_to_misc_page();
+					play_page_turn_sound();
 					return;
 				#moving to items page
 				reset_to_items_page();
+				play_page_turn_sound();
 			pass;
 		Page.Items:
 			if GameManager.selecting_item:
@@ -178,9 +185,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.is_action_pressed("ui_page_up"):
 				#move to suspects page
 				reset_to_suspects_page();
+				play_page_turn_sound();
 			elif event.is_action_pressed("ui_page_down"):
 				#move to misc page
 				reset_to_misc_page();
+				play_page_turn_sound();
 			elif event.is_action_pressed("ui_cancel"):
 				#close the journal
 				GameManager.finish_browsing_evidence();
@@ -191,6 +200,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				if event.is_action_pressed("ui_page_up"):
 					#move to suspects page
 					reset_to_suspects_page();
+					play_page_turn_sound();
 				elif event.is_action_pressed("ui_accept"):
 					#select this piece of focused evidence
 					var focused : JournalEvidenceItem = get_viewport().gui_get_focus_owner() as JournalEvidenceItem;
@@ -204,6 +214,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.is_action_pressed("ui_page_up"):
 				#move to items page
 				reset_to_items_page();
+				play_page_turn_sound();
 			if event.is_action_pressed("ui_cancel"):
 				#close the journal
 				GameManager.finish_browsing_evidence();
@@ -339,3 +350,9 @@ func set_bumper_button_prompts(value : BumperButtonPrompts) -> void:
 		BumperButtonPrompts.Both:
 			lb_prompt.modulate.a = 1;
 			rb_prompt.modulate.a = 1;
+
+func play_page_turn_sound() -> void:
+	var choose = page_turn_sounds.pick_random();
+	while choose == journal_page_turn_sound.stream: choose = page_turn_sounds.pick_random();
+	journal_page_turn_sound.stream = choose;
+	journal_page_turn_sound.play();

@@ -11,6 +11,7 @@ var associated_item : Item;
 @onready var button_prompt: TextureRect = $ButtonPrompt
 @onready var exclamation: RichTextLabel = $Exclamation
 @onready var check: TextureRect = $Check
+@onready var hover_sound = %HoverSound
 
 func _ready() -> void:
 	button_prompt.hide();
@@ -22,6 +23,7 @@ func _process(delta):
 	offset_transform_scale = lerp(offset_transform_scale, Vector2(1.05, 1.05) if has_focus() else Vector2.ONE, delta * 10);
 
 func _on_focus_entered() -> void:
+	hover_sound.play();
 	panel.modulate = SELECTED_PANEL_COLOR
 	if GameManager.selecting_item: button_prompt.show();
 	if associated_item.new:

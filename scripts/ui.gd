@@ -17,6 +17,21 @@ var selecting_evidence : bool = false;
 @onready var blackout = $Blackout
 
 
+@onready var dialogue_open_sound = %DialogueOpenSound
+@onready var dialogue_close_sound = %DialogueCloseSound
+@onready var journal_open_sound = %JournalOpenSound
+@onready var journal_close_sound = %JournalCloseSound
+
+
+
+func _ready():
+	DialogueManager.dialogue_started.connect(func(_var):
+		dialogue_open_sound.play());
+	DialogueManager.dialogue_ended.connect(func(_var):
+		dialogue_close_sound.play());
+	GameManager.journal_opened.connect(journal_open_sound.play);
+	GameManager.journal_closed.connect(journal_close_sound.play);
+
 func start_dialogue(dialogue_filename : String) -> void:
 	if dialogue_balloon_visible:
 		push_warning("trying to start dialogue " + dialogue_filename + " while dialogue box is already up.");

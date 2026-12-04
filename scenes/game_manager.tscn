@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://bx1tmbslwacwj" path="res://sprites/ui/drawings/test1.png" id="4_eaq8r"]
 [ext_resource type="Texture2D" uid="uid://cxsng2ex7ueba" path="res://sprites/ui/drawings/test2.png" id="5_ternb"]
 [ext_resource type="Texture2D" uid="uid://5ndaoef8w1lc" path="res://sprites/ui/drawings/test3.png" id="6_q8mjp"]
+[ext_resource type="AudioStream" uid="uid://dkoemr3d4pcb6" path="res://sounds/evidence_found.ogg" id="8_jdad8"]
+[ext_resource type="AudioStream" uid="uid://xn6ba8g4onk1" path="res://sounds/garbage.ogg" id="9_k4jhu"]
+[ext_resource type="AudioStream" uid="uid://c0wg5kci62qm0" path="res://sounds/falling_out_of_dumpster.ogg" id="10_frtjd"]
+[ext_resource type="AudioStream" uid="uid://dsyx5lik3fgwh" path="res://sounds/ollie_hit_with_paper.ogg" id="11_0rse5"]
 
 [sub_resource type="Resource" id="Resource_iec6v"]
 script = ExtResource("2_oo155")
@@ -88,6 +92,7 @@ metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
 [node name="GameManager" type="Node" unique_id=237939849]
 script = ExtResource("1_hwd4i")
+do_start_sequence = true
 all_items = Dictionary[int, ExtResource("2_oo155")]({
 0: SubResource("Resource_iec6v"),
 1: SubResource("Resource_glms7"),
@@ -105,3 +110,19 @@ all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 6: SubResource("Resource_0rse5"),
 7: SubResource("Resource_aonbx")
 })
+
+[node name="EvidenceFoundSound" type="AudioStreamPlayer" parent="." unique_id=654000607]
+unique_name_in_owner = true
+stream = ExtResource("8_jdad8")
+
+[node name="TrashSound" type="AudioStreamPlayer" parent="." unique_id=1294943245]
+unique_name_in_owner = true
+stream = ExtResource("9_k4jhu")
+
+[node name="FallOutOfDumpsterSound" type="AudioStreamPlayer" parent="." unique_id=1229673510]
+unique_name_in_owner = true
+stream = ExtResource("10_frtjd")
+
+[node name="OllieHitSound" type="AudioStreamPlayer" parent="." unique_id=1730822327]
+unique_name_in_owner = true
+stream = ExtResource("11_0rse5")
