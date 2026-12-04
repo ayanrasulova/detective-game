@@ -8,7 +8,8 @@ enum Enum {
 	MiscTest1,
 	MiscTest2,
 	MiscTest3,
-	MiscCoatMacGregor
+	MiscCoatMacGregor,
+	MiscDiedRoom11
 }
 
 @export var associated_suspect : GameTypes.Suspects = GameTypes.Suspects.Grandma;

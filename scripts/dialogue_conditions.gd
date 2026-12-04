@@ -19,7 +19,8 @@ extends Node
 #func get_condition(condition: String):
 	#return dialogue_conditions[condition]
 
-
+# ============= OUTSIDE ==============
+var super_intro: bool = false;
 # ============= ROOM 10 ==============
 
 # ============= ROOM 11 ==============

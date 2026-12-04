@@ -80,9 +80,14 @@ associated_suspect = 7
 evidence_string_description = "The victim was wearing a coat branded \"MacGregor\", with one button missing."
 metadata/_custom_type_script = "uid://cg42fvh3furfu"
 
+[sub_resource type="Resource" id="Resource_aonbx"]
+script = ExtResource("2_glms7")
+associated_suspect = 7
+evidence_string_description = "The victim was murdered in room 11."
+metadata/_custom_type_script = "uid://cg42fvh3furfu"
+
 [node name="GameManager" type="Node" unique_id=237939849]
 script = ExtResource("1_hwd4i")
-do_start_sequence = true
 all_items = Dictionary[int, ExtResource("2_oo155")]({
 0: SubResource("Resource_iec6v"),
 1: SubResource("Resource_glms7"),
@@ -97,5 +102,6 @@ all_evidence = Dictionary[int, ExtResource("2_glms7")]({
 3: SubResource("Resource_j3pel"),
 4: SubResource("Resource_ts7x6"),
 5: SubResource("Resource_k4jhu"),
-6: SubResource("Resource_0rse5")
+6: SubResource("Resource_0rse5"),
+7: SubResource("Resource_aonbx")
 })

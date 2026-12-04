@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://b82c2k6j5aeks" path="res://sprites/ui/journal_button.png" id="8_ktti3"]
 [ext_resource type="Texture2D" uid="uid://daj1fhr563gma" path="res://sprites/portraits/femme.png" id="8_vsj0x"]
 [ext_resource type="PackedScene" uid="uid://dtrma626esrdy" path="res://scenes/journal_portrait.tscn" id="9_6rmj2"]
+[ext_resource type="Texture2D" uid="uid://dlc6t4l23ao2y" path="res://sprites/portraits/super.png" id="9_f7tlh"]
 [ext_resource type="Texture2D" uid="uid://k00en6qe2np7" path="res://sprites/portraits/squatter.png" id="9_h1mc3"]
 [ext_resource type="Script" uid="uid://cm2lwnmu3tirf" path="res://scripts/scale_on_button_press.gd" id="10_qsv74"]
 [ext_resource type="Script" uid="uid://bmwh81hou1ia4" path="res://scripts/journal_indicator.gd" id="10_vdcm2"]
@@ -515,7 +516,7 @@ focus_neighbor_bottom = NodePath("../Squatter")
 focus_next = NodePath("../Grandma")
 focus_previous = NodePath("../Fatale")
 focus_mode = 2
-texture = ExtResource("8_cof4p")
+texture = ExtResource("9_f7tlh")
 suspect = 5
 
 [node name="Fatale" parent="Journal/TextureRect/Suspects/Portraits" unique_id=562886587 instance=ExtResource("9_6rmj2")]

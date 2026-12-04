@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dag6yxa00jscc" path="res://sprites/world/outdoors_bg_2.png" id="7_x3una"]
 [ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="10_8x5y0"]
 [ext_resource type="Texture2D" uid="uid://bk3es4tw0vy5a" path="res://sprites/world/interactable-objects/dumpster.png" id="10_pbe43"]
+[ext_resource type="Texture2D" uid="uid://bl37yydkemypi" path="res://sprites/world/interactable-objects/super.png" id="12_bx4o6"]
 [ext_resource type="AudioStream" uid="uid://cafgr4656v2ql" path="res://sounds/city_ambiance.ogg" id="13_pbe43"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wtddq"]
@@ -55,7 +56,12 @@ radius = 19.736534
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pbe43"]
 shader = ExtResource("10_8x5y0")
-shader_parameter/on = true
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bx4o6"]
+shader = ExtResource("10_8x5y0")
 shader_parameter/clr = Color(1, 1, 1, 1)
 shader_parameter/type = 1
 shader_parameter/thickness = 1.0
@@ -188,6 +194,27 @@ shape = SubResource("CircleShape2D_c5751")
 material = SubResource("ShaderMaterial_pbe43")
 position = Vector2(8.992111, 7.0049896)
 texture = ExtResource("10_pbe43")
+
+[node name="Super" type="Node2D" parent="." unique_id=1626546021]
+position = Vector2(88, 116.25)
+
+[node name="Area2D" type="Area2D" parent="Super" unique_id=583575414 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(-13.999997, 7.7500057)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_5tstl")
+dialogue_resource = ExtResource("5_v7x2m")
+dialogue_cue = "super_outside"
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Super/Area2D" unique_id=1552761274]
+position = Vector2(-2.861023e-06, 0)
+shape = SubResource("CircleShape2D_c5751")
+
+[node name="Sprite2D" type="Sprite2D" parent="Super" unique_id=1685258949]
+material = SubResource("ShaderMaterial_bx4o6")
+position = Vector2(-15, 12.75)
+texture = ExtResource("12_bx4o6")
 
 [node name="Door" type="Node2D" parent="." unique_id=1196745216]
 position = Vector2(36.5, 117)

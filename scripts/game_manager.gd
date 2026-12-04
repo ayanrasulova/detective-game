@@ -48,8 +48,10 @@ func _ready() -> void:
 
 func start_sequence() -> void:
 	UI.blackout.show();
-	player.can_move = false;
 	UI.start_dialogue_resource_at_label(preload("res://dialogue/outside.dialogue"), "wake_up", self);
+	await DialogueManager.dialogue_ended
+	UI.blackout.hide();
+	UI.start_dialogue_resource_at_label(preload("res://dialogue/outside.dialogue"), "short_tutorial", self);
 	pass;
 
 func has_any_evidence() -> bool:
