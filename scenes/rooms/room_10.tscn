@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cfp0g2qsv37ad"]
 
-[ext_resource type="Texture2D" uid="uid://cvx126kfnpku" path="res://sprites/world/rooms/roomfloor1.png" id="1_v04yf"]
+[ext_resource type="Texture2D" uid="uid://cnac135v3ov2i" path="res://sprites/world/rooms/barroom.png" id="1_v04yf"]
 [ext_resource type="Texture2D" uid="uid://m48klnefdbhd" path="res://sprites/world/flood_light.png" id="2_nr2r2"]
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_htbis"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_d568n"]
 [ext_resource type="Resource" uid="uid://d3c2mqksmo2nv" path="res://dialogue/room10.dialogue" id="5_v04yf"]
+[ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="6_htbis"]
+[ext_resource type="Texture2D" uid="uid://gk266kppe3gq" path="res://sprites/world/interactable-objects/bartender.png" id="6_nr2r2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -15,6 +17,12 @@ size = Vector2(55.5, 149)
 [sub_resource type="CircleShape2D" id="CircleShape2D_7pru3"]
 radius = 10.429995
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nr2r2"]
+shader = ExtResource("6_htbis")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
 [node name="Room10" type="Node2D" unique_id=2083813813]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1196441373]
@@ -24,7 +32,7 @@ texture = ExtResource("1_v04yf")
 [node name="StaticBody2D" type="StaticBody2D" parent="Background" unique_id=1553762795]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Background/StaticBody2D" unique_id=1374629488]
-position = Vector2(5, 72)
+position = Vector2(5, 86)
 shape = SubResource("RectangleShape2D_aex8v")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Background/StaticBody2D" unique_id=625444958]
@@ -42,7 +50,7 @@ range_z_max = 100
 texture = ExtResource("2_nr2r2")
 
 [node name="PointLight2D2" type="PointLight2D" parent="Background" unique_id=2096193587]
-position = Vector2(63.999992, -16.000004)
+position = Vector2(25.000011, -18.000004)
 scale = Vector2(0.725, 0.725)
 range_z_max = 100
 texture = ExtResource("2_nr2r2")
@@ -91,7 +99,7 @@ location_index = 5
 position = Vector2(77, 88)
 
 [node name="Area2D" type="Area2D" parent="Door" unique_id=618315555]
-position = Vector2(10.666667, 13.333334)
+position = Vector2(12.000003, 13)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("4_d568n")
@@ -100,5 +108,28 @@ dialogue_cue = "leave"
 room_transition = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Area2D" unique_id=54561335]
+position = Vector2(-2.861023e-06, 23)
+shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Bartender" type="Node2D" parent="." unique_id=1981015216]
+position = Vector2(77, 88)
+
+[node name="Area2D" type="Area2D" parent="Bartender" unique_id=1223253774 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(101, 23.999998)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_d568n")
+dialogue_resource = ExtResource("5_v04yf")
+dialogue_cue = "bartender_interact"
+room_transition = 3
+sprite_to_outline = NodePath("../Sprite2D")
+outline_color = Color(1, 1, 1, 0.47058824)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bartender/Area2D" unique_id=768207836]
 position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bartender" unique_id=306945130]
+material = SubResource("ShaderMaterial_nr2r2")
+position = Vector2(101, 15)
+texture = ExtResource("6_nr2r2")

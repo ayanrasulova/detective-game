@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 	current_outline_color.r = outline_color.r;
 	current_outline_color.g = outline_color.g;
 	current_outline_color.b = outline_color.b;
-	current_outline_color.a = lerp(current_outline_color.a, 1.0 if outline_on else 0.0, delta * 10);
+	current_outline_color.a = lerp(current_outline_color.a, 0.2 if outline_on and not UI.dialogue_balloon_visible else 0.0, delta * 10);
 	if sprite_to_outline:
 		var shader : ShaderMaterial = sprite_to_outline.material as ShaderMaterial;
 		shader.set_shader_parameter("clr", current_outline_color);

@@ -21,22 +21,22 @@ metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_q8mjp"]
 script = ExtResource("2_oo155")
-description = "this is a bullet shell found in room whatever, the scene of the crime."
+description = "This is a bullet shell found in on the floor at the scene of the crime. It's .22 LR."
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_jdad8"]
 script = ExtResource("2_oo155")
-description = "this is a coat found on the body of the murder victim. it has a hole in the back where the bullet exited the victim's body. dry blood stains are splattered along its surface."
+description = "This is a coat found on the body of the murder victim. It has a hole in the back where the bullet exited the victim's body. The brand name \"MacGregor\" is etched into every button. It seems like one is missing."
 texture = ExtResource("5_ternb")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 
 [sub_resource type="Resource" id="Resource_frtjd"]
 script = ExtResource("2_oo155")
-description = "an envelope torn in half, found on the body of the victim. inside is a letter. some of the words are still intact:
+description = "An envelope torn apart, found near the body of the victim. Inside is a letter. The writing is really ominous... but the signature at the end is all torn up. All that's left is:
 
-\"tonight ___ finish this. meet me _____.
+\"Tonight ... finish thi....
 
--F____\" "
+-Fr...\" "
 texture = ExtResource("6_q8mjp")
 metadata/_custom_type_script = "uid://dqd8mtujwqqo3"
 

@@ -1,6 +1,6 @@
 shader_type canvas_item;
 
-uniform bool on;
+
 uniform vec4 clr : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform int type : hint_enum("Disable", "Round", "Square") = 2;
 uniform float thickness = 1.0;
@@ -28,13 +28,6 @@ float check(sampler2D tex, vec2 from, vec2 size) {
 }
 
 void fragment() {
-	if (on)
-	{
-		COLOR = mix( COLOR, clr, check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) * (1.0 - gtz(COLOR.a)) );
-	}
-	else
-	{
-		COLOR = COLOR;
-	}
+	COLOR = mix( COLOR, clr, check(TEXTURE, UV, TEXTURE_PIXEL_SIZE) * (1.0 - gtz(COLOR.a)) );
 }
  

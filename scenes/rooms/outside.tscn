@@ -56,7 +56,7 @@ radius = 19.736534
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pbe43"]
 shader = ExtResource("10_8x5y0")
 shader_parameter/on = true
-shader_parameter/clr = Color(1, 0.8986667, 0.81, 1)
+shader_parameter/clr = Color(1, 1, 1, 1)
 shader_parameter/type = 1
 shader_parameter/thickness = 1.0
 

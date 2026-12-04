@@ -21,12 +21,11 @@ func _ready() -> void:
 	#catch when the player's interaction box overlaps/leaves range
 	#of interactables in the world
 	interaction_area.area_entered.connect(func(area : Area2D):
-		if area is Interactable: nearby_interactables.append(area)
-		_set_closest_interactable_outline());
+		if area is Interactable: nearby_interactables.append(area));
 	interaction_area.area_exited.connect(func(area : Area2D):
 		if area is Interactable:
-			nearby_interactables.erase(area);
-			area.set_outline(false););
+			area.set_outline(false);
+			nearby_interactables.erase(area););
 	pass;
 
 func _set_closest_interactable_outline() -> void:
@@ -35,7 +34,6 @@ func _set_closest_interactable_outline() -> void:
 	for interactable : Interactable in nearby_interactables:
 		interactable.set_outline(false)
 	closest.set_outline(true)
-	print("yes")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: return;
@@ -59,6 +57,9 @@ func _get_nearest_interactable() -> Interactable:
 
 func _physics_process(delta: float) -> void:
 	if not can_move or UI.dialogue_balloon_visible or UI.journal_visible: return;
+	
+	#highlight the closest interactable
+	_set_closest_interactable_outline();
 	
 	#falling
 	if not is_on_floor(): 

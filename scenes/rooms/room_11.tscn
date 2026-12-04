@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://bcu8cl58bq3le"]
 
-[ext_resource type="Texture2D" uid="uid://cvx126kfnpku" path="res://sprites/world/rooms/roomfloor1.png" id="1_m1e0a"]
+[ext_resource type="Texture2D" uid="uid://cc2vru8b0l4cy" path="res://sprites/world/rooms/murderroom.png" id="1_m1e0a"]
 [ext_resource type="Texture2D" uid="uid://m48klnefdbhd" path="res://sprites/world/flood_light.png" id="2_s45o2"]
 [ext_resource type="Script" uid="uid://tcicldp46syy" path="res://scripts/room_point.gd" id="3_tqk6v"]
 [ext_resource type="Script" uid="uid://d4gjfap3lnyfn" path="res://scripts/interactable.gd" id="4_fyxi0"]
 [ext_resource type="Resource" uid="uid://chlglpxe73heo" path="res://dialogue/room11.dialogue" id="5_m1e0a"]
+[ext_resource type="Shader" uid="uid://oiibld5potx6" path="res://shaders/outline.gdshader" id="6_nwivn"]
+[ext_resource type="Texture2D" uid="uid://ck823adtbkxje" path="res://sprites/world/interactable-objects/body.png" id="6_s45o2"]
+[ext_resource type="Texture2D" uid="uid://2pxx2s0y0hyg" path="res://sprites/interactable-objects/bullet_case.png" id="7_tqk6v"]
+[ext_resource type="Texture2D" uid="uid://dsduutejrhtot" path="res://sprites/world/interactable-objects/letter.png" id="9_ijgog"]
+[ext_resource type="Texture2D" uid="uid://b8w5n518vqo14" path="res://sprites/world/interactable-objects/squatter.png" id="10_ijgog"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
 size = Vector2(337, 61)
@@ -15,6 +20,30 @@ size = Vector2(55.5, 149)
 [sub_resource type="CircleShape2D" id="CircleShape2D_7pru3"]
 radius = 10.429995
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nwivn"]
+shader = ExtResource("6_nwivn")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ijgog"]
+shader = ExtResource("6_nwivn")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6hj8b"]
+shader = ExtResource("6_nwivn")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rwi1m"]
+shader = ExtResource("6_nwivn")
+shader_parameter/clr = Color(1, 1, 1, 1)
+shader_parameter/type = 1
+shader_parameter/thickness = 1.0
+
 [node name="Room11" type="Node2D" unique_id=2083813813]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1196441373]
@@ -24,7 +53,7 @@ texture = ExtResource("1_m1e0a")
 [node name="StaticBody2D" type="StaticBody2D" parent="Background" unique_id=1553762795]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Background/StaticBody2D" unique_id=1374629488]
-position = Vector2(5, 72)
+position = Vector2(7, 79.49759)
 shape = SubResource("RectangleShape2D_aex8v")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Background/StaticBody2D" unique_id=625444958]
@@ -37,12 +66,6 @@ shape = SubResource("RectangleShape2D_wtddq")
 
 [node name="PointLight2D" type="PointLight2D" parent="Background" unique_id=151401094]
 position = Vector2(-63.999992, -17.999996)
-scale = Vector2(0.725, 0.725)
-range_z_max = 100
-texture = ExtResource("2_s45o2")
-
-[node name="PointLight2D2" type="PointLight2D" parent="Background" unique_id=2096193587]
-position = Vector2(63.999992, -16.000004)
 scale = Vector2(0.725, 0.725)
 range_z_max = 100
 texture = ExtResource("2_s45o2")
@@ -102,3 +125,91 @@ room_transition = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Area2D" unique_id=54561335]
 position = Vector2(-2.861023e-06, 0)
 shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Body" type="Node2D" parent="." unique_id=1606225246]
+position = Vector2(77, 88)
+
+[node name="Area2D" type="Area2D" parent="Body" unique_id=1432276708 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(158.17961, 54.64328)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_fyxi0")
+dialogue_resource = ExtResource("5_m1e0a")
+dialogue_cue = "coat_interact"
+room_transition = 4
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Area2D" unique_id=768363208]
+position = Vector2(-2.861023e-06, 0)
+shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Body" unique_id=138719488]
+material = SubResource("ShaderMaterial_nwivn")
+position = Vector2(163, 60.500153)
+texture = ExtResource("6_s45o2")
+
+[node name="BulletCase" type="Node2D" parent="." unique_id=1050368947]
+position = Vector2(33.474182, 89.58275)
+
+[node name="Area2D" type="Area2D" parent="BulletCase" unique_id=1984410850 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(151.69336, 55.183807)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_fyxi0")
+dialogue_resource = ExtResource("5_m1e0a")
+dialogue_cue = "casings_interact"
+room_transition = 4
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BulletCase/Area2D" unique_id=1225678044]
+position = Vector2(-2.861023e-06, 0)
+shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Sprite2D" type="Sprite2D" parent="BulletCase" unique_id=341312756]
+material = SubResource("ShaderMaterial_ijgog")
+position = Vector2(152.07898, 55.118774)
+texture = ExtResource("7_tqk6v")
+
+[node name="Letter" type="Node2D" parent="." unique_id=97215091]
+position = Vector2(55.85179, 81.04251)
+
+[node name="Area2D" type="Area2D" parent="Letter" unique_id=1587371969 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(151.69336, 55.183807)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_fyxi0")
+dialogue_resource = ExtResource("5_m1e0a")
+dialogue_cue = "letter_interact"
+room_transition = 4
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Letter/Area2D" unique_id=1078306453]
+position = Vector2(-2.861023e-06, 0)
+shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Letter" unique_id=8726711]
+material = SubResource("ShaderMaterial_6hj8b")
+position = Vector2(152.07898, 55.118774)
+texture = ExtResource("9_ijgog")
+
+[node name="Squatter" type="Node2D" parent="." unique_id=1081791964]
+position = Vector2(55.85179, 81.04251)
+
+[node name="Area2D" type="Area2D" parent="Squatter" unique_id=471723352 node_paths=PackedStringArray("sprite_to_outline")]
+position = Vector2(65.4331, 19.571777)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("4_fyxi0")
+dialogue_resource = ExtResource("5_m1e0a")
+dialogue_cue = "squatter_talk"
+room_transition = 4
+sprite_to_outline = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Squatter/Area2D" unique_id=688515893]
+position = Vector2(0.9844589, 14.404686)
+shape = SubResource("CircleShape2D_7pru3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Squatter" unique_id=465277901]
+material = SubResource("ShaderMaterial_rwi1m")
+position = Vector2(65.90569, 29.534012)
+texture = ExtResource("10_ijgog")

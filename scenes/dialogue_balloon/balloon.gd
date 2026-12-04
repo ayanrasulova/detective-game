@@ -156,7 +156,8 @@ func apply_dialogue_line() -> void:
 		portrait_path += "_%s" % portrait_modifier;
 	portrait_path += ".png";
 
-	portrait.texture = load(portrait_path);
+	if FileAccess.file_exists(portrait_path): portrait.texture = load(portrait_path);
+	else: portrait.texture = null;
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line

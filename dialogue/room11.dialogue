@@ -13,24 +13,32 @@
 
 #TODO: add evidence to journal
 ~ coat_interact
-You: (A coat. The brand name MacGregor is etched into every button. It seems like one is missing.)
+You: [wave](That's a fine coat he was wearing...)
+- Collect Evidence
+	You: [wave](The brand name MacGregor is etched into every button. It seems like one is missing.)
 => END
 
 #TODO: add evidence to journal
 ~ casings_interact
-You: (Bullet casings, .22 LR.)
+You: [wave](There's a bullet round on the ground here...)
+- Collect evidence
+	You: [wave](It's .22 LR.)
 => END 
 
 
 #TODO: add evidence to journal
 #ANIMATION: potentially show the letter when this interaction happens?
 ~ letter_interact
-You: (A letter addressed to John Niceguy. The message appears ominous but the signature at the end is torn up, all that's left is '-Fr'.)
+You: [wave](There's a letter on the ground here...)
+- Collect evidence
+	You: [wave](It's addressed to [b]John Goodman[/b].)
+	You: [wave](The message appears ominous... but the signature at the end is torn up.)
+	You: [wave](All that's left of the signature is [b]'-Fr'[/b].)
 => END
 
 ~ squatter_talk
 Squatter: Sorry dude I found this place first, find another empty apartment.
-You: I'm a detective, here to detect. Don't make me detect you.
+You: I'm a detective, here to detect.[wait="ui_accept"] Don't make me detect you.
 Squatter: Oh, uh, right, sorry. Still not leaving though.
 
 
