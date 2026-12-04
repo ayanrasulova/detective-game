@@ -28,7 +28,7 @@ else:
 You: [wave](There's a bullet round on the ground here...)
 - Collect evidence
 	$> collect_item(GameTypes.Items.BulletShell)
-	You: [wave](It's .22 LR.)
+	You: [wave](It's .22 LR. Narrows down the weapon used.)
 => END 
 
 
